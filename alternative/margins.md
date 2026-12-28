@@ -19,12 +19,11 @@ $$
  J_{yz}(t)=j_{ij}(t),\quad \omega=\beta,
  \qquad x=\frac{m-q_{l1}}{q_{l0}-q_{l1}}.
 $$
-The right sides use the alternative certificate. Its $\Psi$, $B_l$,
-$B_l^*$ and $R$ are respectively $L_{yz}$, $\mathcal P_\ell$,
-the affine slope $B_\ell$ and the divided difference $C$.
-The full velocity denoted by $g$ in (8) of the alternative certificate
-is $a$ in the finite-modulus hypothesis. The centers, rates, penalty
-weights, targets and intercepts are identical.
+In the main paper, the alternative certificate's $\Psi$, $B_l$,
+$B_l^*$ and $R$ are respectively $\Phi_{yz}$, $J_\ell$,
+the affine slope $b_\ell$ and the divided difference $C$.
+Write $a$ here for the full velocity $g$ in (8) of the
+alternative certificate, denoted by $e$ in the main paper.
 
 Let $f$ be the one-copy sign law of the source. Direct enumeration
 of the two-child star, using reflection, gives
@@ -64,12 +63,11 @@ $159732363/50000000<4$. The remaining quantities subject to the
 $10^3$ bound have magnitude below two.
 
 Write $\widehat K_{\ell yz}(m)$ for the degree-five polynomial
-$K_{lij}(x)$ of the alternative certificate. In its (12) the left
-side is precisely the expression minimized in the finite-modulus
-hypothesis. That inequality holds for every $t$ in the specified
-interval. Therefore $K_{\ell yz}(m)\ge\widehat K_{\ell yz}(m)$
-for the exact minimum $K$. The nonnegative weights $P_{ij}(l,m)$
-are exactly $w_{\ell yz}(m)$. Applying (13) gives the required
+$K_{lij}(x)$ of the alternative certificate. Inequality (12) lower bounds the expression
+on its left by $\widehat K_{\ell yz}(m)$ at every allowed value of
+the refined mean $t$. This includes the value selected by the
+mixed history. The weights $P_{ij}(l,m)$ are the probabilities
+$p_{yz}(m)$ in the main paper. Applying (13) gives the required
 affine lower estimates, with
 $$
  \sum_\ell P_\ell A_\ell

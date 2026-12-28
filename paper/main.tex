@@ -202,19 +202,12 @@ the detailed quantitative proof.
 
 \input{quantitative}
 \section{Conclusion and reproducibility}\label{sec:conclusion}
-The construction and the contradiction to asymptotic equality yield
-Theorem~\ref{thm:main}. The construction accounts for both the
-secret content of retained parities and the cost of learning them.
-The converse allows arbitrary interactive discussion. It uses no
-restriction to the construction's choice of parity checks.
-
-The two separations have different meanings. The positive quantity
-in \eqref{eq:wit-state} belongs to an auxiliary comparison after
-resampling. The much smaller $\delta$ in \eqref{eq:bounds} accounts
-for the loss when transferring such a comparison to the source.
-Even the latter leaves the upper and lower bounds numerically far
-apart. In particular, neither certificate establishes optimality of
-the protocol in Section~\ref{sec:lower}.
+The construction recovers secret bits from retained parity values
+and pays for learning them. The converse covers arbitrary interactive
+discussion. Its scalar separation in \eqref{eq:wit-state} concerns
+a resampled law. The much smaller $\delta$ in \eqref{eq:bounds}
+accounts for transferring the comparison to the original source.
+The two rate bounds remain far apart.
 
 The \href{https://github.com/LemuSakuya/satellite-secret-key}{accompanying repository}
 contains the finite schedules, the integer and rational checks, and
@@ -235,6 +228,7 @@ The arguments and computer-assisted bounds have not undergone
 independent peer review.
 
 \begin{thebibliography}{9}
+\small
 \bibitem{maurer}
 U.~M. Maurer.
 \href{https://doi.org/10.1109/18.256484}{Secret key agreement by public discussion from common information}.
