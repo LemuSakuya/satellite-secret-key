@@ -1,0 +1,95 @@
+\section{An explicit gap from a second certificate}\label{sec:quantitative}
+
+We give the transfer from a finite scalar inequality to a rate
+bound. The accompanying supplement gives the complete calculations,
+including the coefficients used in the scalar tests. We use the
+notation of Section~\ref{sec:square} here. In the supplement indices
+$0,1$ correspond to signs $+1,-1$, and the symbol $C_0$ there is
+in nats. We keep $C_{\rm e}=C_0\ln 2$ in this section.
+
+The second set of coefficients, specified in
+\texttt{alternative/score\_quad.py}, satisfies
+\eqref{eq:square-first}--\eqref{eq:square-third} with $x_0=0$
+exactly. This last identity holds because the fourth velocity
+is determined from the first three by a rational linear equation.
+For affine $d_{\ell y}$, polynomials $j_{yz}$ of degree at most
+four and $K_{\ell yz}$ of degree at most five, the inequalities
+used here are
+\begin{align}
+ A_{yz}(v)-2\Phi_{yz}(b)+2e(\sigma_{yz}-H(b))
+          -j_{yz}(b)(v-b)&\ge K_{\ell yz}(m),\label{eq:quant-point}\\
+ \sum_{y,z}p_{yz}(m)K_{\ell yz}(m)+\omega J_\ell(m)
+ &\ge a_\ell+b_\ell(m-\mu_\ell).\label{eq:quant-avg}
+\end{align}
+The notation $K_{\ell yz}$ here is local to this second certificate.
+The domains for $b$ at $(y,z)=(+,+),(+,-),(-,+),(-,-)$ are,
+respectively, $[.26,.92]$, $[-.27,.77]$, $[-.27,.77]$ and
+$[-.68,.43]$. Each contains every possible $v$ in its class.
+The coefficient $\omega$ is in $(0,2)$ and
+\[
+       \sum_\ell p_\ell a_\ell
+          =\frac{174112587}{5147500000000}>3\cdot10^{-5}.
+\]
+Part I of the supplement proves the inequalities by clearing
+positive denominators, enclosing the fields by polynomials and
+checking the Bernstein coefficients on subdivisions. Here the
+linear correction in \eqref{eq:quant-point} integrates to zero
+because $b$ is the conditional mean of $v$ on the mixed history.
+It permits a direct check for all pairs $(m,b)$.
+
+\begin{proposition}\label{prop:quant}
+For a finite discussion with the notation of
+Proposition~\ref{prop:star-discussion}, in nats,
+\[
+ d_*=C_{\rm e}-\frac{\mathsf H(K\mid T,Z)}n
+       +\frac{2\mathsf H(K\mid T,Y)+I(K;Z\mid T)}n
+       >\delta.
+\]
+\end{proposition}
+\begin{proof}
+Suppose $d_*\le\delta$. Part II of the supplement gives the
+following estimates. The message chain rule and
+\eqref{eq:star-slope} bound the three output divergences by
+$50nd_*$. A quantitative version of Lemma~\ref{lem:star-recovery}
+also bounds the joint recovery entropy. All four costs divided by
+$n$ are at most $d_0=10^6\sqrt\delta\le2^{-32B_1}$.
+
+At input error $d$ each posterior draw with smoothing correlation
+$1-d^{1/4}$ and subsequent product regeneration increases the
+error bound to $d^{1/16}$. For a restriction use an independent
+Bernoulli mask of density $2^{-j}$ with $1\le j\le B$.
+Normalizing by the expected number of retained positions, one
+can choose $j$ so that all new product divergences are at most
+$32/B$ and inherited errors grow by at most $2^B$. In particular
+the first draw and restriction give
+\[
+ d_1\le\max\{2^{-B_1},32/B_1\}\le2^{-32B_2}.
+\]
+After the second draw and restriction the corresponding error is
+at most $D_*=2^{-8192}$. Independent masks preserve site averages
+in expectation. The errors in the class probabilities and the
+averaged conditional law \eqref{eq:square-law} are at most $D_*$
+in total variation. Each unnormalized centered first moment has
+absolute value at most $4D_*$.
+
+At the fixed perturbation size $10^{-60}$, the upper errors in
+\eqref{eq:square-penalty}, \eqref{eq:square-cmi} and
+\eqref{eq:square-velocity} are each below $10^{-40}$. The
+uniform margins needed in the channel comparisons are verified
+by \texttt{alternative/margins.py}. Taking expectations in
+\eqref{eq:quant-point} and then using \eqref{eq:quant-avg} gives
+\[
+ 10^{-10}\le \sum_\ell p_\ell a_\ell
+       \le (3+10^3)10^{-40}+2\cdot10^5D_*,
+\]
+a contradiction. The error terms here include the replacement
+of the local law and the centering of the affine lower bounds.
+\end{proof}
+
+For a reliable and secret sequence the entropy corrections in
+Proposition~\ref{prop:quant} vanish per sample, by the preliminary
+rate bound and the two entropy continuity estimates. Therefore
+$C_{\rm SK}\le C_0-\delta/\ln 2\le C_0-\delta$.
+Truncation at each block length extends the result to almost
+surely terminating protocols. Together with
+Theorem~\ref{thm:lower} this proves Theorem~\ref{thm:main}.

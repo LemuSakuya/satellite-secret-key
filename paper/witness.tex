@@ -1,0 +1,264 @@
+\section{A finite certificate for the four-cycle inequalities}
+\label{sec:witness}
+
+We now exhibit rates and velocities for which the necessary inequalities
+in the preceding section are inconsistent. Two continuous variables enter
+the test. The first is the conditional mean $m$ at the leaves. The second
+is the mean $b$ at a refinement of the other triple. The conditional law
+defining $b$ is unknown. We eliminate it by a convex hull argument, which
+leaves a finite collection of line segments to check.
+
+\subsection{Separation of the necessary inequalities}
+
+Use the orientation and notation of the preceding section. In particular
+$H(a)=\operatorname{atanh}a$, $v=v_{yz}(m)$, $q_y=h_{\ell y}$, and
+\[
+ e=u_{\ell y}-d_{\ell y}(m)(v-q_y),\qquad
+ \Phi_{yz}(a)=(w_{yz}a+t_{yz})H(a),\qquad
+ \sigma_{yz}=\kappa(2+y+z).
+\]
+Combining \eqref{eq:square-cmi} with twice \eqref{eq:square-velocity}
+gives the necessary condition
+\begin{equation}
+ \mathbb E\big[A_{yz}(v)+2\sigma_{yz}e
+              -2(w_{yz}b+t_{yz}+e)H(b)\big]
+                  \le O(\epsilon)+o_\epsilon(1).
+ \label{eq:wit-combined}
+\end{equation}
+The refinement contains $y,z$, and $b$ is the conditional mean of $v$
+at that refinement. The positive parameter $\epsilon$ is held fixed
+in the length limit.
+
+\begin{lemma}\label{lem:wit-certificate}
+There are positive rates $s_0,s_1,s_2$, velocities $u_{\ell y}$ and
+bounded functions $d_{\ell y}(m)$ satisfying
+\eqref{eq:square-first}--\eqref{eq:square-third}, with the following
+properties. Write $C_*=w_{yz}v+t_{yz}+e$. There is a bounded function
+$K_*=K_{\ell yz}(m)$ such that, at each fixed $y,z$, every probability
+mixture of the states $(\ell,m)$ satisfies
+\begin{equation}
+                \overline{K_*}\ \ge\ 2\overline{C_*} H(\bar v),
+ \label{eq:wit-mix}
+\end{equation}
+where bars denote averages in that mixture. Further, there are numbers
+$\lambda>0$, $a_\ell,b_\ell$ satisfying, for both classes and every
+$h_{\ell,-}\le m\le h_{\ell,+}$,
+\begin{equation}
+ \begin{aligned}
+ \lambda J_\ell(m)+\sum_{y,z}p_{yz}(m)
+  \big[A_{yz}(v_{yz}(m))+2\sigma_{yz}e-K_{\ell yz}(m)\big]
+     &\ge a_\ell+b_\ell(m-\mu_\ell),\\
+ \sum_\ell p_\ell a_\ell &>0.00003837 .
+ \end{aligned}
+ \label{eq:wit-state}
+\end{equation}
+Here $p_\ell$ is the limiting probability of class $\ell$, and $e$
+in the sum is evaluated at the corresponding $\ell,m,y,z$.
+\end{lemma}
+
+To see the contradiction, apply \eqref{eq:wit-mix} conditionally at
+the refinement in \eqref{eq:wit-combined}. The conditional mean of
+$C_*$ is $w_{yz}b+t_{yz}+\mathbb E[e\mid\mathcal F_i]$. Consequently
+\begin{equation}
+ \mathbb E[A_{yz}(v)+2\sigma_{yz}e-K_*]\le O(\epsilon)+o_\epsilon(1).
+ \label{eq:wit-averaged}
+\end{equation}
+Average \eqref{eq:wit-state} using the one-site law
+\eqref{eq:square-law}. Its approximation error is $o(1)$ since the
+functions in the certificate are bounded. By \eqref{eq:square-penalty}
+and \eqref{eq:wit-averaged}, the left side of the first inequality
+has upper limit at most zero upon taking the length limit and then
+$\epsilon\downarrow0$. On the right,
+$\mathbb E[m\mid\ell]=\mu_\ell+o(1)$, leaving the strictly positive
+quantity in the second line. This excludes a sequence approaching
+the conditional information endpoint. The number in
+\eqref{eq:wit-state} measures separation of the limiting scalar tests.
+It does not quantify the gap in the key rate.
+
+\subsection{Witness data and the channel comparisons}
+
+\begin{proof}[Proof of Lemma~\ref{lem:wit-certificate}]
+We specify the exact checks, including those between the nodes of
+the witness. The accompanying files are in the directory
+\texttt{proof/}. All entries in \texttt{field\_square.dat} after the
+interval count $n_0=140$ are integers divided by $10^9$. Signs occur
+in the order $+,-$, and pairs of signs in lexicographic order.
+The second line gives the four $u_{\ell y}$, the three $s_j$,
+$\lambda$, $a_+,a_-,b_+,b_-$. Explicitly, the parameters common to
+all intervals are
+\[
+ \begin{aligned}
+ (u_{\ell y})&=10^{-9}
+ \begin{pmatrix}
+ -117945418 & -255275654\\
+  291943875 & 162211829
+ \end{pmatrix},\\
+ (s_0,s_1,s_2)&=10^{-9}(161250679,254430767,584318553),\\
+ \lambda&=1.544454490,\\
+ (a_+,a_-)&=10^{-9}(-177122044,275585087),\\
+ (b_+,b_-)&=10^{-9}(765869229,1021977681).
+ \end{aligned}
+\]
+For each $\ell$ take the equally spaced
+grid from $h_{\ell,-}$ to $h_{\ell,+}$. The next $n_0+1$ lines for
+that class give the two $d_{\ell y}$ and the four $K_{\ell yz}$ at
+the grid nodes. Interpolate $d$ linearly in $m$. The interpolation
+of $K_*$ is specified below.
+
+The earlier three-vertex comparison uses a
+separate check in \texttt{field\_bridge.py}. In the two cases
+$X_1Y_1=+1,-1$, respectively, the derivatives of sign divergence
+at the lower and upper row endpoints have the following strict
+upper bounds, in nats.
+\begin{equation}
+ \begin{pmatrix}
+  -0.00000297 & -0.00175443\\
+  -0.00434177 & -0.00000224
+ \end{pmatrix}.
+ \label{eq:wit-three}
+\end{equation}
+The two effective velocities have opposite signs, with negative
+first entry and exactly zero weighted sum. For the four-cycle
+witness, \texttt{field\_square.py} checks the derivatives in
+\eqref{eq:square-second} directly. All four are less than $-0.032$.
+The effective velocities obey
+$-1.101\cdot10^{-6}<u_+<-1.100\cdot10^{-6}$ and
+$2.025\cdot10^{-6}<u_-<2.026\cdot10^{-6}$. The weighted drift $x_0$ in \eqref{eq:square-third} lies between
+$-1.001\cdot10^{-7}$ and $-1.000\cdot10^{-7}$.
+
+To verify \eqref{eq:square-first} put
+\[
+ C(v,q)=\frac1{v-q}
+       -\frac1{(H(v)-H(q))(1-q^2)}
+       =\frac{q+\mathcal L(H(v)-H(q))}{1-q^2},
+ \qquad \mathcal L(t)=\coth t-1/t ,
+\]
+with continuous values $\mathcal L(0)=0$ and $C(q,q)=q/(1-q^2)$.
+Here $H(v)-H(q_y)=H(q_z)-H(m)$. The mean of a uniform variable
+on $[-1,1]$ tilted by $\exp(t x)$ is $\mathcal L(t)$, by differentiation
+of $\log(\sinh(t)/t)$. Thus $\mathcal L'$ and $\mathcal L''$ are its variance and
+third centered moment, bounded in absolute value by one and two.
+On a grid interval $[m_0,m_1]$ let $R=\max(|m_0|,|m_1|)$.
+The second derivative in $m$ of $u_{\ell y}C(v_{yz}(m),q_y)$
+has absolute value at most
+\[
+              \frac{2|u_{\ell y}|(1+R)}
+                   {(1-q_y^2)(1-R^2)^2}.
+\]
+For each $z$ the program verifies at both endpoints that
+$d_{\ell y}-u_{\ell y}C(v_{yz},q_y)$ exceeds this bound times
+$(m_1-m_0)^2/8$, plus $10^{-8}$. Linear interpolation proves the
+test on the whole interval, including degenerate reference weights.
+
+\subsection*{Reduction to line segments}
+
+For fixed $\ell,y,z$ on $[m_0,m_1]$ write
+\[
+       R_0=\frac{q_y+q_z}{1+q_y q_z},\qquad
+       v=\frac{R_0-m}{1-R_0m}.
+\]
+Let $K_*^{\rm lin}$ and $C_*^{\rm lin}$ be the linear interpolants
+of their nodal values in the variable $v$. Define
+\[
+                  K_*=K_*^{\rm lin}+4|C_*-C_*^{\rm lin}|.
+\]
+At every node $|v|<0.92$ and hence $|H(v)|<2$. These bounds
+extend over each interval by monotonicity. Replace any intermediate
+point by the mixture of its endpoints having the same $v$.
+This leaves $\bar v$ unchanged in \eqref{eq:wit-mix}. The additional
+term in $K_*$ covers the change in $\overline{C_*}$, by the triangle
+inequality. Thus it suffices to check mixtures supported on the nodes.
+
+At fixed $\bar v$, minimizing $\overline{K_*}-2H(\bar v)\overline{C_*}$
+over such mixtures is linear in the weights. There are only two
+equality constraints, the mass and the mean. An extreme minimizer
+uses at most two nodes, since otherwise the positive weights admit
+a nonzero two-sided perturbation preserving both constraints.
+We therefore check every line segment between nodes for the same
+$y,z$, including repeated endpoints.
+
+The segment check uses the auxiliary scale $D=2^{40}$. The program
+rounds $v,C_*$ down to multiples of $1/D$, and rounds $K_*$ down
+and deducts a further $100/D$. The right side of \eqref{eq:wit-mix}
+changes by less than $60/D$ since $|C_*|<4$, $|H|<2$ and $H'<7$
+on the checked range, including the rounding margin. Interpolate
+the rounded triple over $0\le t\le1$ and let
+$G(t)=K_*(t)-2C_*(t)H(v(t))$. Direct differentiation yields
+\[
+ (1-v^2)^2G''(t)
+   =-4\dot v\big[\dot C_*(1-v^2)+\dot v\,v C_*\big].
+\]
+The right side is affine in $t$. Its maximum and the minimum of
+the positive denominator occur at endpoints. When the numerator
+is nonpositive throughout, the endpoint tests suffice. Otherwise
+the verifier deducts one eighth of the resulting upper bound on
+$G''$ from the smaller endpoint value. This bounds $G$ below by
+comparison with the endpoint chord. Unresolved segments are
+bisected at exact midpoints, with the same test on the new unit
+parametrizations.
+
+To evaluate $H(v)$ in this test use $z'=\lfloor512v\rfloor/512$
+and $H(v)=H(z')+H((v-z')/(1-vz'))$. The new argument belongs
+to $[0,1/75]$. The enclosure of $D H(z')$ has width at most two
+integer units. Rounding down the three odd power terms through degree
+five costs at most three units, and the tail after multiplication
+by $D$ is below one unit by the geometric bound. The resulting
+width of six units is used with the appropriate sign of $C_*$.
+All four sets of segment checks finish within eight bisection levels.
+
+\subsection*{A polynomial test for the averaged inequality}
+
+Multiply the difference of the two sides in the first line of
+\eqref{eq:wit-state} by $1-m^2$. The conditional probabilities
+$\pi_y(m)$ of the first center before the observation are affine
+in $m$, and
+\[
+ (1-m^2)p_{yz}(m)
+   =\pi_y(m)\pi_z(m)(1+q_yq_z)(1-R_0m).
+\]
+Multiplying any affine function of $v$ by $1-R_0m$ gives an affine
+function of $m$. Writing $d'$ for the slope of $d_{\ell y}$ on the
+grid interval, we have
+\[
+ (1-R_0m)|C_*-C_*^{\rm lin}|
+     = |d'|(1-q_yR_0)(m-m_0)(m_1-m).
+\]
+Indeed $(1-R_0m)C_*$ is quadratic with leading coefficient
+$d'(1-q_yR_0)$, while $(1-R_0m)C_*^{\rm lin}$ is its endpoint chord.
+Using $H(v)=H(q_y)+H(q_z)-H(m)$, the entire difference after
+multiplication is $P_0(m)+P_1(m)H(m)$, with degrees at most four
+and three for $P_0,P_1$, respectively.
+
+In the local parameter $(m-m_0)/(m_1-m_0)$ replace $H(m)$ by
+its chord and deduct
+\[
+        \max|P_1|\,\frac{(m_1-m_0)^2 R}{4(1-R^2)^2}.
+\]
+This bounds the error by the second derivative of $H$. The largest
+absolute Bernstein coefficient of $P_1$ bounds the maximum used
+here. In degree $d$ the coefficient at index $i$ of the monomial
+of degree $j$ is $\binom ij/\binom dj$ for $i\ge j$ and zero
+otherwise. All Bernstein coefficients of the resulting lower
+polynomial are positive on the 280 intervals, with the smallest
+above $0.00002694$. Nonnegativity and partition of unity of the
+Bernstein basis prove the first line of \eqref{eq:wit-state}.
+The second is an exact rational computation giving a weighted
+intercept between $0.00003837264$ and $0.00003837265$.
+
+Except for the segment rounding described above, the computations
+use exact rationals and outward integer intervals at scale $2^{128}$.
+For logarithms the verifier removes powers of two and uses the
+first 48 odd terms in $2\operatorname{atanh}((x-1)/(x+1))$ on
+$1\le x\le2$. The omitted tail is bounded by
+$2(1/3)^{97}/(97(1-1/9))<2^{-128}$. The files
+\texttt{field\_square.txt} and \texttt{field\_bridge.txt} record
+the outputs of the two verifiers. From the certificate directory,
+the following commands reproduce those records with Python 3.10
+or later, using only the standard library.
+\begin{verbatim}
+python3 -B field_bridge.py | cmp - field_bridge.txt
+python3 -B field_square.py | cmp - field_square.txt
+\end{verbatim}
+The computations use assertions, so Python optimization must remain
+disabled. This completes the certificate.
+\end{proof}

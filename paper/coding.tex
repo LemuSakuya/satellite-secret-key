@@ -1,0 +1,456 @@
+\section{Reconciliation and the joint secrecy calculation}\label{sec:coding}
+
+A status is the binary difference of two local answers.
+First consider the ideal experiment in which every decoder succeeds.
+The order of the entropy chain can differ from the decoding order.
+
+Write $L$ for the public assignments, ordinary public tests and all
+reported differences, $Z_*$ for the observer's physical data, and $V$
+for the joint target consisting of the retained Alice answers and the
+chosen residual variables. Write $M$ for the direct answers inside
+the status procedures. In $M$ one Alice answer suffices for each
+direct comparison, since $L$ supplies its difference. If $b$ is the
+sum of the compressed lengths per experiment, the budget is
+\begin{equation}\label{eq:codingbudget}
+ H(V\mid Z_*,L,M)-b
+ \ \geq\ H(V\mid Z_*,L)-H(M\mid Z_*,L)-b .
+\end{equation}
+Ordinary tests and reported differences already enter the gross
+entropy through $L$, including their information about earlier
+targets. Deduct each bin at its full length. By the chain rule
+each direct charge may retain its own subset or stochastic
+degradation of the available conditioning data. Different charges
+can use the same data.
+
+At one address the ideal inputs are independent copies of
+$(X,X+D)$, with $X$ fair and independent of $D\sim{\rm Bern}(q)$.
+All sums of bits are modulo two. Write $W_z$ for the observer's
+binary-input symmetric experiment on $X$ given $D=z$, retaining
+the indicated labels. A designation certifies an individual Alice bit recoverable from
+the direct record and labels. Allow a credit $c_z\geq0$ only for
+a saving realized in conditional expectation by that continuation.
+Accept designations by differences and the public schedule alone.
+
+\begin{lemma}[Status charge]\label{lem:status}
+The procedure with price $J(q,W_0,W_1;c_0,c_1)$ in the certificate
+lets both terminals learn both words and makes the difference word
+public. Its conditional direct entropy plus compressed lengths,
+less the accepted continuation savings, is at most $J$ per input
+in the limit of large queues.
+\end{lemma}
+
+\begin{proof}
+Let $h$ denote binary entropy and $e_z=H(X\mid W_z,D=z)$, using
+the channel name for its output. Direct revelation costs at most
+$(1-q)(e_0-c_0)+q(e_1-c_1)$. Credits may always be reduced or
+ignored. Alice can also bin her word at rate $h(q)$, after which
+Bob reports the differences. This is the zero-saving baseline.
+
+For a fair sign and a symmetric observation let $M_*$ be its
+posterior mean and $Z_\ell=\mathbb E M_*^{2\ell}$. The entropy
+deficit and the deficit of an XOR of $j$ independent copies are
+respectively
+\[
+  \sum_{\ell\geq1} a_\ell Z_\ell,\qquad
+  \sum_{\ell\geq1} a_\ell Z_\ell^j,\qquad
+  a_\ell=\frac{1}{2\ell(2\ell-1)\ln 2}.
+\]
+Expand $1-h((1+x)/2)$ and multiply the
+posterior means. Thus truncation gives lower bounds on deficits.
+With independent observations of the same bit having moment
+sequences $Z_\ell,Y_\ell$, the deficit is
+$\sum_\ell a_\ell[Z_\ell+(1-Z_\ell)Y_\ell]$.
+Indeed, start with two independent fair bits, observe them
+separately and give their XOR. Subtract the conditional entropy
+of the XOR from the sum of the two individual entropies.
+For squared posterior magnitudes $x,y$ the mean squared magnitude
+after the comparison is
+\[
+     \frac{x+y-2xy}{1-xy}=x+\frac{(1-x)^2y}{1-xy},
+\]
+with the continuous value at the corner. The expression is
+separately convex and increasing. Jensen's inequality gives a
+lower bound using the two second moments. Its $\ell$th power and
+the original $Z_\ell$ are both lower bounds for the new moment.
+Likewise the $j$th power of a one-bit deficit lower bounds the
+corresponding XOR deficit, since $\sum a_\ell=1$.
+
+\paragraph{The two states.}
+Put $P_m(x)=(1+(1-2x)^m)/2$ and $Q_m(x)=1-P_m(x)$.
+At a node of size $m$ both parties have learned both local XORs.
+State $H$ leaves their acquisition to the caller. State $U$
+charges them as direct answers. The difference of the two XORs
+is the parity of the errors. Conditional on child parities, the
+two error subwords are independent with their original laws
+conditioned on those parities. The chain rule partitions
+$m h(x)$ into the root parity entropy and the successive split
+entropies, because the resulting labels determine every error.
+
+Use savings relative to this partition. At a singleton the state
+values are $H_1^z=0$ and $U_1^z=-e_z+c_z$, with the available
+credits clipped so the charge stays nonnegative. At an odd node
+split into sizes $i,j$ with $i+j=m$. Disclose the first child's
+XORs directly. Its state becomes $U$ and the second child
+inherits the parent state $K$. Indeed a direct parent and its
+first child give exactly the two direct child XORs. The saving is
+\[
+ h(t)+t(U_i^0+K_j^1)+(1-t)(U_i^1+K_j^0),
+ \qquad t=P_i(x)Q_j(x)/Q_m(x).
+\]
+At an even node, separate one bit for an auxiliary status call
+of prior $s_m=xQ_{m-1}(x)/P_m(x)$. The remaining child is in
+state $H$ and has the singleton's status. A saving of $\alpha$
+per incoming error in the auxiliary call gives the hidden value
+\[
+ (1-s_m)H_{m-1}^0+s_m H_{m-1}^1+s_m\alpha.
+\]
+For a direct parent also subtract the entropy of its direct XOR.
+The auxiliary call itself has already paid for its own direct
+disclosures. At a root, binning its XOR uses $h(Q_m(x))$,
+cancelling precisely the initial entropy credit in state $H$.
+In state $U$ add that credit to the expected state value.
+Divide by $m$ and maximize over feasible choices.
+
+\paragraph{Further splits and observations.}
+The same argument allows an even split with child parities
+$(z,z)$ of prior $Q_iQ_j/P_m$. Directly disclosing the first
+child gives the split entropy credit and child states $(U,K)$.
+Compressing it gives $(H,H)$ and zero split saving, or the
+certified auxiliary saving if its XOR is treated as one input.
+A composite input receives no individual continuation credit.
+An odd node can also separate a singleton with prior
+$xP_{m-1}/Q_m$. All these rules use the actual conditional
+split probabilities.
+
+To bound a direct parent charge, subtract from its XOR the
+maximal proper directly disclosed descendant XORs. They are
+disjoint, and this transformation of the list is invertible.
+For the remaining XOR under a chosen hidden policy keep its
+conditional even moments. Multiply moments for two remaining
+children, omit a directly subtracted child, and average over
+the split probabilities. At a hidden singleton start with its
+own moments. This is induction on the actual policy, so a moment
+vector cannot be taken from a competing split. One may also
+use the all-clean contribution alone. The direct parent XOR
+can improve the price of a separated bit by giving a second
+reading through the remaining positions. Charge the primary
+direct list first. At a separation after $j$ clean predecessors,
+include their readings in the remaining XOR as well. At a split
+into two hidden halves, each half supplies its own remaining
+moments. The two-observation calculation above applies before
+any auxiliary direct disclosures. These options use only data
+available in the entropy calculation. No decoder queries the
+observer.
+
+\paragraph{Uniform savings and finite depth.}
+For clarity we give the verification of the auxiliary recursion
+used by the finite tables. At odd nodes use the two nearest
+halves, at even nodes the singleton rule. For each root state
+$K$ let $F_{K,n}(w)$ sum the savings over the $\binom nw$ error
+patterns of weight $w$, before the root credit and before
+auxiliary savings. In this sum charge at most one bit at each
+direct even node, improved by the clean XOR deficit when all
+its errors vanish. For an odd split use the constant credit
+$h(i/m)$ with $i=\lfloor m/2\rfloor$. Indeed for $a=1-2x$
+the even-left probability is
+$1/2+(a^i-a^{m-i})/[2(1-a^m)]$, between $1/2$ and $(m-i)/m$
+by $\sum_{j=0}^{m-1}a^j\geq m a^{(m-1)/2}$. This justifies
+the credit in expectation. The totals follow by summing the
+state rules, multiplying each child's counts by the number of
+patterns of the other child. They are at least $-n\binom nw$.
+
+Let $A_{n,m}(w)$ count the error-one auxiliary calls from size
+$m$ in those patterns. Their sum over $m$ is
+$\lfloor w/2\rfloor\binom nw$. At an even node a removed one
+decreases $\lfloor w/2\rfloor$ by one, and at an odd split
+the two child floors add to the parent floor.
+For $n=256$, set $d_w=\lceil w/2\rceil$ and
+\[
+ b_w=d_w\min\left\{4,\ \min_{1\le v\le w}
+       \frac{F_{H,n}(v)}{\binom nv d_v}\right\},\qquad b_0=0.
+\]
+For $W\sim{\rm Bin}(n,x)$ the ratio
+$\mathbb E b_W/\mathbb E d_W$ decreases with $x$, by the
+increasing likelihood ratio of the binomial masses weighted
+by $d_w$. Thus a positive lower value $\alpha$ at an upper grid
+endpoint works throughout the preceding range. Since $s_m(x)$
+increases with $x$ and is at most $x$, the same slope can
+be used recursively. The first level contributes at least
+$\alpha\mathbb E d_W$, leaving at most $nx/2$ expected errors
+to subcalls. Stopping after 20 levels with ordinary binning
+therefore retains a slope of at least $(1-2^{-20})\alpha$.
+On the grid of width $1/1024$ three further applications may
+use the improved child slope at the upper endpoint for $s_m$.
+For a nonnegative increment the weight
+$x^{w-1}(1-x)^{n-w}/n$ in the saving per error is bounded
+below by its smaller endpoint value by unimodality.
+
+The finer grid has width $1/G$ with $G=4096$. In cell $j$,
+write $x=(j-1+\theta)/G$ and $k_m=\lceil Gs_m(j/G)\rceil\le j$.
+For a candidate nonincreasing slope table $0\le\beta_j\le4$
+the comparison to certify for one root choice is
+\begin{equation}\label{eq:codingbernstein}
+ {\bf1}_{K=U} h(Q_n(x))+
+ \sum_{w=0}^n x^w(1-x)^{n-w}
+ \left(F_{K,n}(w)+\sum_m A_{n,m}(w)\beta_{k_m}\right)
+ \ \geq\ nx\beta_j .
+\end{equation}
+Each coordinate is fixed to one or zero with probabilities
+$(j-1)/G,(G-j)/G$ and otherwise uses a Bernoulli $\theta$
+trial. For more than $d=\min(5,n)$ such trials bound the
+pattern saving by $-n$. Otherwise pad with unused trials to $d$.
+Given the number of ones in the $d$ trials their order is uniform.
+This gives the Bernstein coefficients by finite counting.
+Replace the concave root entropy by its endpoint chord. Moving
+the terms in $\beta_j$ to the right gives a positive denominator
+checked for every candidate. Taking the smallest permitted ratio
+over the $d+1$ coefficients proves \eqref{eq:codingbernstein}
+since the Bernstein basis is nonnegative. Earlier verified
+routines remain available, including at the first cell.
+With $a$ levels left the loss from truncation is at most
+$4\,2^{-a}$ per incoming error, by the same count of child
+errors and induction starting with binning. The proof uses
+$a=40$. All retained options are consequently finite. The
+certificate uses lower endpoints for savings and upper endpoints
+for charges, and subtracts the best verified saving from $h(q)$.
+\end{proof}
+
+\subsection{Changing the tests and removing known answers}
+
+The first issue is a change in the information conveyed about
+earlier targets when a continuation is replaced.
+
+\begin{lemma}[Substitution at a known representative]\label{lem:switch}
+Let $R$ be the vector at a comparison stage, $L_0$ its preceding
+labels and reported differences, and $T=f(R,L_0)$ its direct
+answers. Choose a set $I=I(L_0)$ such that $R_I$ is determined
+by $(L_0,T)$. Suppose that given $L_0,R$ the ordinary observations
+have law $\prod_i P_i(O_i\mid R_i,L_0)$. They include the physical
+data and all ordinary reports of the respective continuations.
+Replace the experiments on $I$ before running any of their lower
+tests, preserving this product form. Then
+\[
+ H(R\mid L_0,T,O')=H(R_{I^c}\mid L_0,T,O_{I^c})
+                  =H(R\mid L_0,T,O).
+\]
+\end{lemma}
+
+\begin{proof}
+Given $L_0,T$, the variables $R_I$ are fixed. The factors on
+$I$ thus multiply the conditional law of $(R_{I^c},O_{I^c})$
+by an independent probability law and can be integrated out.
+The same argument allows other earlier targets in the retained
+vector whenever the replaced factors depend on it only through
+$R_I$.
+\end{proof}
+
+In the target chain put the representatives before the lower
+variables. The lemma preserves the representative entropy
+\emph{after} its direct answers. Equivalently it preserves
+$H(R\mid L_0,O)-H(T\mid L_0,O)$ as a difference. The two terms
+can change individually. One can therefore price the upper
+stage using its original experiment and then use the actual
+conditional lower budget at switched entries. All observations
+retained at other entries for subsequent charges must survive
+the switch. A switched position is removed from every
+later peer XOR in which it occurs.
+
+In a splitting tree, subtract direct descendants from the
+disclosed rows to obtain the XORs of disjoint residual groups.
+A separated singleton stays with the right remainder until
+designated. At a direct split the left child starts a new group.
+Removing designated bits from the group XORs preserves the
+record together with the auxiliary direct answers.
+Charge the modified XORs first and the auxiliary answers in
+reverse order of separation. At a current unmarked member
+one may add back every later removal in its group. This gives
+a reading through the earlier retained members and the original
+right remainder. A designated current member is absent from
+that XOR and needs the following correction.
+
+\begin{lemma}[Cost of a virtual observation]\label{lem:virtual}
+At fixed difference labels consider one auxiliary queue, with
+independent input bits $X_i$, own observations $O_i$ and further
+readings $F_i$ from independent peer experiments. Suppose that
+given the input bits the pairs of readings factor by entry and
+are independent of the direct answers $T$ of the queue. Let $I$
+be the designated set, fixed by the labels, with $X_I$ determined
+by $T$ and the labels. Suppressing this conditioning,
+\[
+ H(T\mid O,F_{I^c})-H(T\mid O,F)
+   =\sum_{i\in I}I(X_i;F_i\mid O_i).
+\]
+\end{lemma}
+
+\begin{proof}
+The left side is $I(T;F_I\mid O,F_{I^c})$.
+Before conditioning on $T$ the first entropy of $F_I$ is
+$\sum_{i\in I}H(F_i\mid O_i)$. After conditioning on $T$ it
+is $\sum_{i\in I}H(F_i\mid O_i,X_i)$, by recoverability and the
+independent noise laws.
+\end{proof}
+
+For a peer XOR $Y$ with its observation $N$, independent of
+$(X,O)$, take $F=(X+Y,N)$. The correction is
+\[
+ I(X;F\mid O)=H(X+Y\mid O,N)-H(Y\mid N).
+\]
+An upper entropy bound after coarsening the first XOR and a lower
+bound for the same peer channel in the second term suffice.
+Alternatively one can use the entropy decrease for the actual
+additional reading retained at the call. In particular a
+hypothetical reading can never be used for free at a removed
+position.
+
+For each outcome $z$ let $A_z,B_z$ be the continuation charges
+on keeping and removing the member, respectively, including the
+appropriate later credits. Let $u_z$ bound the mean correction
+on removal. If the current prior is $x$ and the enhanced channels
+are $\widetilde W_z$, the total charge is bounded by
+\begin{equation}\label{eq:codingrecursion}
+ (1-x)A_0+xA_1+
+ J\bigl(x,\widetilde W_0,\widetilde W_1;
+         (A_0-B_0-u_0)_+,(A_1-B_1-u_1)_+\bigr).
+\end{equation}
+Indeed the designation is accepted only when the displayed
+credit is positive. Conditional on its current status, the
+decision uses other entries of this queue and does not inspect
+the future status pattern of its own remainder. Thus the same
+conditional average applies at a designated member. The original
+right remainder used here can be sampled by following the right
+child, retaining the separated member at each singleton step.
+For a split into parts $a,b$ at parity $s$, the weight for
+left status $z$ is
+$\Pr_a(z)\Pr_b(s+z)/\Pr_{a\cup b}(s)$, where the parity
+probabilities are obtained by multiplying the individual
+biases. This also proves the recursion for unequal input types
+in the mixed $B,C$ comparisons. If the charge of a contaminated
+group has already been bounded by one bit the remaining
+auxiliary calls can discard its reading. A last unseparated
+member persists in each group.
+
+\subsection{Intersecting checks and the assignment of observations}
+
+A second way of using \eqref{eq:codingrecursion} keeps the
+original direct rows throughout. Fix a complete error pattern.
+Charge all the prescribed direct rows first, replacing their
+basis by the disjoint minimal supports in their span when these
+form a basis. The certificate checks this property. The entropy
+of the resulting list is at most the sum of its constituent XOR
+entropies. Next charge coded rows in their specified order.
+Write $\mathcal H$ for the span of the prescribed direct rows
+and the earlier coded rows whose actual answers were designated.
+For a current row $w$, every member of $w+\mathcal H$ gives a
+reading of $w$ up to a public translation. These prescribed
+direct rows may include comparisons sent later in the physical
+execution. Their use here follows from the order of the entropy
+chain. A decoder uses only the earlier discrepancies determining
+its address.
+
+To justify the observation calculation, a symmetric channel can
+be written as a reliability and a noisy sign. Conditional on the
+reliability, the sign is the input sign multiplied by a fresh
+noise sign of that mean. The reliability and this noise have a
+law independent of the input bit. Thus known differences between
+individual positions allow their readings to be aligned and
+combined. In algebraic terms discard known units and group
+the other units modulo $\mathcal H$. Each class supplies
+independent observations of a single representative up to known
+offsets. Reduce a mask by taking its parity on each class.
+For an XOR of class representatives multiply their noise signs.
+If several reduced masks give the desired answer, combine
+observations on disjoint sets of classes only. This is valid even
+if the underlying class bits are dependent, since conditional on
+all input values the disjoint noise laws are independent and
+unchanged. For example, with two public pair sums and a requested
+row using one bit in each pair, first combine the two readings
+within each pair, then take the XOR of the resulting readings.
+
+At a fixed address use the mixture over final error patterns,
+retaining the pattern label. The encoder chooses its policy from
+the mixture before seeing the pattern. In
+\eqref{eq:codingrecursion} take $u_z=0$, since the original
+direct rows are unchanged. On designation adjoin $w$ to the
+known span. Backward induction proves the bound.
+At a terminal position take a single best available reading
+for its continuation, using no switched positions. A clean
+support of size $g$ can only shrink when new units become public.
+The minimum saving over classes $1,\ldots,g$ therefore covers
+every such change. A position with no initial clean support
+gets the minimum over all classes. In the mixed comparisons
+the difference between the old and joint charges of eight
+$B$ and ten $C$ inputs is assigned to the ten $C$ inputs once.
+Likewise, if a four-member call replaces $a$ rows and $4-a$
+representatives already budgeted at $f$ each, the attributable
+row price is $(F-(4-a)f)/a$ for total charge $F$. The subtracted
+representative budget remains in the sum elsewhere.
+
+\subsection{Finite block implementation and secrecy}
+
+Fix the comparison depths, schedules and a finite number of
+matching trials. Keep separate queues by the path of discrepancy
+reports, the prescribed class, and the position in the earlier
+block. A required observation includes its entire preceding
+source of peer data. Use different independent copies of those
+earlier experiments for different entries of a single queue.
+For example the two pairs at a common parity may each use
+the other pair as a reading, but are assigned to different
+positions in separate queues. One implementation takes many
+independent copies of a completed finite stage. For each
+eligible address in a copy use the sequence of that address
+across copies. For heterogeneous groups first divide copies into
+independent batches, then match the required roles across
+batches, rotating the roles to use the available proportions.
+With finitely many addresses, proportional subdivision and
+rounding lose a vanishing fraction. This construction can be
+iterated at the finitely many subsequent stages.
+
+Eligibility uses only the prescribed preceding differences and
+public assignments. Conditional on eligibility, the underlying
+experiments across a queue have the asserted product law before
+imposing the direct answers of that queue. When estimating a
+particular direct charge one can discard the other constraints
+except those providing its stipulated readings. This argument
+does not require different queues to be independent. Under a
+switch the preceding comparison remains covered by
+Lemma~\ref{lem:switch}, and the new comparisons begin before
+any replaced lower data have been queried.
+
+Repeat the finite ideal experiment $N$ times independently.
+At each binning step Bob uses his local answers, the active
+positions and the prescribed earlier labels. The indicated split
+entropy bounds Alice's conditional entropy per active input.
+Random binning with positive slack succeeds by conditional
+typicality and a union bound on collisions. Bob reports the
+differences, giving Alice his answers. The same argument covers
+residual reconciliation. Coupling until the first decoding error
+and a finite union bound give vanishing disagreement probability.
+Abort on atypical counts with probability tending to zero.
+
+Finally let $H_*=H(V\mid Z_*,L,M)$ for one ideal experiment.
+Outside an event of vanishing probability the conditional
+probability of the target word in $N$ repetitions is at most
+$2^{-N(H_*-\delta)}$. Restrict to this event of high probability
+without renormalizing. Appending at most $N(b+\delta)$ bin bits
+multiplies the joint guessing bound by at most $2^{N(b+\delta)}$,
+by summing a maximum over the possible bin strings. A public
+independent two-universal hash to $m$ bits has variation error
+at most
+\[
+ \tfrac12\sqrt{2^{m-N(H_*-b-2\delta)}}+o(1).
+\]
+Indeed the expected squared deviation at each public output is
+bounded by the sum of squared target masses by the collision
+property. Cauchy--Schwarz gives the displayed bound after
+summing over public outputs. The discarded mass and the
+coupling error change variation distance by $o(1)$. One joint
+hash thus suffices for all the retained answers.
+
+By \eqref{eq:doublings} the retries have finite mean.
+The law of large numbers permits quotas slightly above mean
+raw consumption, truncation of rare overflows and vanishing
+relative loss from incomplete packets. Take the coding limit
+at fixed finite quotas, then increase trial counts and decrease
+all slacks to zero. A diagonal sequence achieves every rate
+strictly below the budget of
+Theorem~\ref{thm:lower}.

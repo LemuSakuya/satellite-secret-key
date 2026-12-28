@@ -1,0 +1,515 @@
+\section{Consequences of equality and a posterior star}
+\label{sec:star}
+
+We first derive a set of necessary conditions for equality in the
+conditional mutual information bound. We then use these conditions
+to construct three input words with a common observation. This
+construction uses resampling of whole words. Its analysis requires
+control of a posterior at a single site given the observations at
+all other sites.
+
+We retain $C_{\rm SK}$ and $C_0$ in bits per source sample.
+For the converse we use natural logarithms, set
+$C_{\rm e}=C_0\ln 2$, and write $\mathsf H$ for entropy in nats.
+Thus $I(X;Y\mid Z)=nC_{\rm e}$ for $n$ independent source triples.
+Here $B(t)$ is the law on $\{-1,1\}$ of mean $t$, and
+$D_s(t\Vert u)=D(B(t)\Vert B(u))$. Write
+\[
+ \begin{gathered}
+ H(t)=\operatorname{atanh}t,\qquad
+ \psi(t)=\ln 2-\mathsf H(B(t)),\\
+ \alpha=2k,\qquad \eta=H(r),\qquad \kappa=H(\alpha)/2 .
+ \end{gathered}
+\]
+Thus $\psi'=H$. Recall that $c=9/25$, $r=21/50$,
+$p=(1+c)/2$ and $k=r/(1+c)$. For one sample the channel from the
+two terminal signs to the observer is
+\[
+ Q(\cdot\mid x,y)=B(k(x+y)).
+\]
+Until the resampling step, $X,Y,Z$ denote entire words of length $n$.
+
+\subsection{The four conditions}
+
+Consider arbitrary sign words $X,Y,Z$ and a label $W$.
+The conditions used in our construction are
+\begin{align}
+ P_{Z\mid W,X,Y}&=Q^{\otimes n}(\cdot\mid X,Y),
+                              \label{eq:star-input}\\
+ \mathsf H(Z\mid W)&=n\ln 2-o(n), \label{eq:star-fair}\\
+ \mathsf H(X,Y\mid W,Z)&=o(n), \label{eq:star-recovery}\\
+ s_A:=\mathbb E D\left(P_{Z\mid W,A}\,\middle\Vert\,
+                  \prod_{i=1}^n B(rA_i)\right)&=o(n)
+                         \qquad (A=X,Y). \label{eq:star-sides}
+\end{align}
+No independence of the coordinates of $(X,Y)$ is required in
+\eqref{eq:star-input}--\eqref{eq:star-sides}.
+
+\begin{lemma}\label{lem:star-recovery}
+Under \eqref{eq:star-input} and \eqref{eq:star-sides},
+$I(X;Y\mid W,Z)=o(n)$ implies \eqref{eq:star-recovery}.
+\end{lemma}
+\begin{proof}
+Put $C_i=(W,X_{<i},Z_{>i})$ and $j=I(X;Y\mid W,Z)$.
+An exact identity is
+\begin{align}
+ s_X+j=\sum_{i=1}^n\big\{
+      \mathbb E D(P_{Z_i\mid C_i,X_i}\Vert B(rX_i))
+                +I(Y;X_i\mid C_i,Z_i)\big\}. \label{eq:star-telescope}
+\end{align}
+Indeed, if $A_X$ denotes the cross entropy of the observation
+against the product of the $B(rX_i)$, the left side is
+\[
+ A_X-\mathsf H(Z\mid W,X,Y)+I(Y;X\mid W)-I(Y;Z\mid W).
+\]
+Replace $Z_i$ by $X_i$ successively in the last difference.
+The $i$th increment is
+\[
+ I(Y;X_i\mid C_i,Z_i)-I(Y;Z_i\mid C_i,X_i).
+\]
+On expanding the second term, the entropies
+$\mathsf H(Z_i\mid C_i,X_i,Y)$ sum to $\mathsf H(Z\mid W,X,Y)$
+by \eqref{eq:star-input}. The cross entropy splits by site, proving
+\eqref{eq:star-telescope}.
+
+Retain only $Y_i$ in the first argument of each conditional mutual
+information on the right. At a fixed value of $C_i$, the resulting
+summand is a continuous nonnegative function of the four-entry
+input table for $(X_i,Y_i)$. Every zero of this function has
+deterministic $X_i$. To see this, zero divergence forces
+$\Pr(Y_i=X_i\mid C_i,X_i)=p$ on each supported row, since
+$k(1+c)=r$. If both rows occur, the probabilities of $Y_i=1$
+in the two rows after observing $Z_i=1$ are $55/71$ and $16/29$.
+Both rows still occur and the conditional information is positive.
+For each $\epsilon>0$, compactness now gives a positive lower bound
+on the function over tables of $X_i$-entropy at least $\epsilon$.
+As $s_X+j=o(n)$, the mean fraction of such tables tends to zero.
+Thus
+\[
+ \mathsf H(X\mid W,Z)\le \sum_i\mathsf H(X_i\mid C_i)=o(n).
+\]
+Interchanging $X$ and $Y$ completes the proof.
+\end{proof}
+
+\subsection{From an interactive discussion to the four conditions}
+
+\begin{proposition}\label{prop:star-discussion}
+If $C_{\rm SK}=C_0$, there is a sequence satisfying
+\eqref{eq:star-input}--\eqref{eq:star-sides} with $W=(T,K)$,
+where $T$ is the public transcript and $K$ is Alice's key.
+\end{proposition}
+\begin{proof}
+Choose protocols with error and secrecy distance tending to zero
+and $\ln|\mathcal K|/n\to C_{\rm e}$, using a diagonal sequence
+if needed.
+We can use finite discussions at each length. Indeed a truncation
+on an event of probability $\epsilon$ with default keys changes
+the joint law and its ideal counterpart by at most $\epsilon$
+each in total variation.
+
+At every fixed transcript prefix, consistency of the private coins
+is an intersection of two events, each involving just one party's
+input and coins. In particular,
+$\Pr(T=t\mid X,Y,Z)=f_t(X)g_t(Y)$.
+At a prefix $F$, Alice's
+next message $M$ is independent of $(Y,Z)$ conditional on $(X,F)$.
+Its decrease of $I(X;Y\mid Z,F)$ is exactly
+$I(M;Y\mid Z,F)$, by the chain rule. The same assertion holds with
+$Z$ omitted and with the parties interchanged. Hence the losses
+\[
+ L_Z=nC_{\rm e}-I(X;Y\mid Z,T),\qquad
+ L_0=I(X;Y)-I(X;Y\mid T)
+\]
+are nonnegative. Alice's final output satisfies the same conditional
+independence as her messages. Bob's coins convey no information
+about $K$ given $(Y,T)$ by the same factorization. Fano's inequality
+and conditional coupling with a uniform key independent of $(Z,T)$
+therefore give
+\[
+ \mathsf H(K\mid Y,T)=o(n),\qquad
+ \mathsf H(K\mid Z,T)=nC_{\rm e}+o(n).
+\]
+In detail, if the disagreement probability is $e$ and the secrecy
+distance is $t$, the respective entropy errors are at most
+$h_{\rm b}(e)+e\ln|\mathcal K|$ and
+$h_{\rm b}(t)+t\ln|\mathcal K|$, where $h_{\rm b}$ denotes binary
+entropy in nats. Consequently
+\[
+ nC_{\rm e}-L_Z
+   =I(K;Y\mid Z,T)+I(X;Y\mid Z,T,K)
+   =nC_{\rm e}+o(n)+I(X;Y\mid Z,W).
+\]
+In particular $L_Z=o(n)$ and $I(X;Y\mid Z,W)=o(n)$.
+
+We next show that the transcript obeys the finite inequality
+\begin{equation}
+ L_Z\ \ge\ (\beta-1)^2 I(T;Z),\qquad
+ \beta=\frac{1+c}{1+r^2}=\frac{3400}{2941}>1 .
+ \label{eq:star-slope}
+\end{equation}
+Write $\mathbb P$ for the true law of $(X,Y,Z,T)$ and construct
+$\mathbb Q$ by keeping the law of $Z$, drawing $X,Y$ independently
+given $Z$ from the two true conditional marginals, and applying
+the original transcript channel. Under $\mathbb Q$ the inputs
+remain conditionally independent given $(Z,T)$, by factorization.
+Furthermore, under $\mathbb Q$ the conditional law of $Z$ given
+$(X,Y,T)$ is a product with means $\beta k(X_i+Y_i)$.
+Indeed the new input correlation is $r^2$, the two correlations
+with $Z_i$ are still $r$, and the one-site law is invariant under
+simultaneous sign reversal.
+
+Set $\mathbb R=\mathbb P_{T,Z}\mathbb P_{X\mid T,Z}
+                    \mathbb P_{Y\mid T,Z}$.
+Expanding divergence first on $(T,Z)$ and then on the two inputs
+gives
+\[
+ nC_{\rm e}=D(\mathbb P\Vert\mathbb Q)
+       =I_{\mathbb P}(X;Y\mid T,Z)+D(\mathbb R\Vert\mathbb Q).
+\]
+The last equality uses the conditional independence under
+$\mathbb Q$ and the two preserved marginals of $\mathbb R$.
+In $D(\mathbb R\Vert\mathbb Q)$ drop the initial divergence on
+$(X,Y,T)$ and expose the signs of $Z$ in order.
+At each step average over $(X,Y)$ given $(T,Z_{<i})$ by joint
+convexity. The two means in the divergence average to $m_i$ and
+$\beta m_i$, where $m_i=\mathbb E_{\mathbb P}(Z_i\mid T,Z_{<i})$.
+For the second mean this uses the two preserved marginals and
+$m_i=k\mathbb E_{\mathbb P}(X_i+Y_i\mid T,Z_{<i})$. Thus
+\[
+ L_Z\ge\sum_i\mathbb E_{\mathbb P}D_s(m_i\Vert\beta m_i).
+\]
+For $0\le m\le 2k$ we have $\beta m<1$. Since $\psi''(v)=1/(1-v^2)$
+increases for $v\ge0$,
+\[
+ D_s(m\Vert\beta m)
+ =\int_m^{\beta m}(v-m)\psi''(v)\,dv
+ \ge \tfrac12(\beta-1)^2m^2\psi''(m)
+ \ge (\beta-1)^2D_s(m\Vert 0).
+\]
+Reflection covers negative means. The true $Z$ is uniform on the
+cube, so summation proves \eqref{eq:star-slope}.
+
+Finally, since $T-(X,Y)-Z$ is a Markov chain, expansion gives
+\[
+ L_0+I(T;Z\mid X)+I(T;Z\mid Y)=L_Z+I(T;Z).
+\]
+By \eqref{eq:star-slope} all three terms on the left are $o(n)$.
+Adjoining $K$ to $T$ increases the two conditional informations
+by zero and at most $\mathsf H(K\mid Y,T)$, respectively.
+It increases $I(T;Z)$ by $o(n)$ by secrecy.
+The product source now gives \eqref{eq:star-fair} and
+$s_A=I(W;Z\mid A)=o(n)$ for $A=X,Y$. The observer channel is
+unchanged given both inputs, proving \eqref{eq:star-input}.
+Lemma~\ref{lem:star-recovery} proves the remaining condition.
+\end{proof}
+
+\begin{remark}[A diamond network]\label{rem:star-diamond}
+The same conditions follow from equality in a cut-set bound for
+a communication problem. Measure all rates in this remark in nats
+per channel use. In the diamond topology of \cite{diamond},
+take two noiseless links of capacity $a=\psi(r)$ each and a
+memoryless second hop $Q$. Put $b=p\psi(\alpha)$.
+For deterministic reliable codes of rate $R$ with uniform message,
+let $X,Y$ be the relay words, $Z$ the output, and
+$w=n^{-1}\sum_i\Pr(X_i=Y_i)$. Randomization may be fixed by
+averaging. Fano's inequality gives
+\[
+ R\le n^{-1}I(X,Y;Z)+o(1)
+ \le\min\{w\psi(\alpha),\,a+w\psi(\alpha)-\psi(\alpha w)\}+o(1).
+\]
+Indeed $\mathsf H(Z\mid X,Y)=n[\ln2-w\psi(\alpha)]$ and
+$\mathsf H(Z\mid X)\le\mathsf H(XZ)\le n[\ln2-\psi(\alpha w)]$,
+where $XZ$ is the coordinatewise product. The second cut is
+concave with derivative $\psi(\alpha)-\alpha H(r)<0$ at $p$.
+For example the power series for $\psi$ gives
+$\psi(\alpha)\le\alpha^2/2+\alpha^4/[12(1-\alpha^2)]<\alpha r$.
+The cuts meet at $p$, and the symmetric one-site law of agreement
+probability $p$ attains both there, with $2a>b$.
+Hence $b$ is the cut-set value. If reliable rates tend to $b$,
+then $w\to p$, $\mathsf H(Z)=n\ln 2-o(n)$ and
+$\mathsf H(X,Y\mid Z)=o(n)$ by message recovery. For $A=X,Y$,
+$\mathsf H(Z\mid A)\ge\mathsf H(Z)-\mathsf H(A)
+\ge n(\ln2-a)-o(n)$. The cross entropy against $\prod_i B(rA_i)$
+is $n(\ln2-a)+o(n)$ since the average correlation with $Z$ tends
+to $\alpha p=r$. Thus \eqref{eq:star-input}--\eqref{eq:star-sides}
+hold with constant $W$. Any incompatibility of these four conditions
+also implies that the diamond capacity is strictly below $b$.
+\end{remark}
+
+\subsection{Product comparisons and restriction of the output}
+
+For a word $V$ of $N$ signs and data $D$, we say that its
+conditional law is \emph{close to the product} of means $m_i(D)$
+if
+\[
+ \mathbb E D\left(P_{V\mid D}\,\middle\Vert\,
+                       \prod_{i=1}^N B(m_i(D))\right)=o(N).
+\]
+Here the symbol $D$ as an argument denotes the data, and $D(\cdot
+\Vert\cdot)$ denotes relative entropy. Data may include entire
+words longer than the current observation. For a set of observed
+indices the coordinates are enumerated in their original order.
+
+\begin{lemma}[Coupling]\label{lem:star-coupling}
+Closeness to a product permits a conditional coupling to it with
+$o(N)$ expected sign changes. If $V,V'$ are coupled with this
+error, then, for any jointly retained data $D$,
+$\mathsf H(V\mid D)-\mathsf H(V'\mid D)=o(N)$.
+Closeness to any specified product given $D$ transfers under
+this coupling provided its sign probabilities are bounded away
+from zero uniformly.
+\end{lemma}
+\begin{proof}
+Given the data, couple each next coordinate maximally with the
+corresponding product factor, using the original conditional law
+given the previous original signs. The new marginal is the desired
+product. By Pinsker's inequality and Cauchy--Schwarz the expected
+Hamming distance is bounded by the square root of $N/2$ times
+the square root of the expected divergence, by the chain rule.
+If the expected distance is $N\delta$, the entropy of the
+difference pattern is at most $Nh_{\rm b}(\delta)$. Either word
+determines the other given that pattern. This proves the entropy
+bound even after changing the conditioning to any retained data.
+A bounded one-site log score changes the cross entropy by $O(N\delta)$,
+which proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Smoothing]\label{lem:star-smoothing}
+Suppose $V$ given $D$ is close to the product of means $m_i(D)$.
+For fixed $0<s<1$, multiply each coordinate by a fresh independent
+sign of mean $s$, giving a word $U$. Then
+\begin{equation}
+ \sum_i\mathbb E D_s\big(\mathbb E[V_i\mid D,U_{-i}]
+                            \,\Vert\,m_i(D)\big)=o(N).
+ \label{eq:star-smoothing}
+\end{equation}
+The assertion also holds with $U_i$ in place of $V_i$ and $s m_i(D)$
+in place of $m_i(D)$.
+\end{lemma}
+\begin{proof}
+Independently retain each position with probability $t$ in a set
+$A$. Let $J(t)$ be the expected divergence of $V_A$ given $D,A$
+from the restricted product. Differentiate the finite expectation
+with respect to each inclusion probability in turn, then set all
+of them equal to $t$. By the chain rule
+\[
+ J'(t)=\sum_i\mathbb E D_s\big(
+    \mathbb E[V_i\mid D,A,V_{A\setminus\{i\}}]\,\Vert\,m_i(D)\big).
+\]
+Each term increases weakly in $t$ by nested sampling and convexity.
+Consequently $J'(s)\le J(1)/(1-s)$. To generate $U_{-i}$ one can
+keep the sampled signs outside $i$ at density $s$, fill all
+remaining positions with fair signs and discard the mask.
+Conditional averaging can only decrease the divergence. This
+proves \eqref{eq:star-smoothing}, and applying the sign channel
+also at $i$ proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Simultaneous restriction]\label{lem:star-restriction}
+Let $V$ have length $n$ and fix a finite list of labels $D$,
+whose alphabets may depend on $n$. Given any $a_n=o(n)$, $a_n\ge0$,
+there are deterministic sizes $N\to\infty$ with $N=o(n)$ and
+$a_n=o(N)$ for which the following holds. For an independent
+uniform subset $S$ of size $N$, the law of $V_S$ given
+$(D,S,V_{S^c})$ is close to the product of its own conditional
+one-site marginals, simultaneously for the listed labels.
+\end{lemma}
+\begin{proof}
+For each label $D$ let $b_j(D)$ denote the mean entropy at a
+uniform site given $D$ and $n-j$ uniformly sampled other signs,
+including the indices in the conditioning. The $b_j(D)$ increase
+weakly in $j$ and lie in $[0,\ln2]$. For a subset of size $N$ the
+sum of marginal entropies is $N b_N(D)$. Exposing the subset in
+a uniformly random order gives joint entropy $\sum_{j=1}^N b_j(D)$.
+The difference is the required expected divergence.
+
+Take an integer $q\ge2$ increasing sufficiently slowly that
+$n/q^{q+2}$ tends to infinity and dominates $a_n$ by a factor
+tending to infinity. Among successive pairs of the $q+1$ sizes
+$\lfloor n/q^{q+2-j}\rfloor$, $0\le j\le q$, there is a pair
+$M<N$ such that the sum of $b_N(D)-b_M(D)$ over the list is at
+most the list length times $(\ln2)/q$. The normalized divergence
+for every label is bounded by
+\[
+ b_N(D)-b_M(D)+(M/N)\ln 2=o(1).
+\]
+This choice meets all size requirements.
+\end{proof}
+
+We always include the sum of any previous $o(n)$ divergences and
+recovery entropies in $a_n$. A previous product comparison then
+remains valid on $S$ with its original means, by expanding
+divergence on $S^c$ first. A recovery entropy given the whole
+observation remains $o(N)$ since the omitted coordinates become
+part of the data. The average law of pre-existing variables at a
+uniform site is unchanged by independent restriction.
+
+\subsection{Drawing the two leaves}
+
+Assume \eqref{eq:star-input}--\eqref{eq:star-sides}.
+For fixed $s\in(0,1)$ smooth $Z$ to $U$ as in
+Lemma~\ref{lem:star-smoothing}. Set $Y_1=Y$ and, given $W,Y_1,U$,
+draw two independent words $X_1,X_2$ from the conditional law of
+$X$. Each branch $(W,Y_1,X_j,U)$ has the original single-branch
+law. In the rest of this section the first subscript labels a
+vertex, so $X_{ji}$ is coordinate $i$ in the word $X_j$.
+
+\paragraph{The law at a uniform position.}
+In calculations at a uniform independent index $i$ all conditioning
+includes $i$, and errors of conditional means are measured in
+mean absolute value. By Lemma~\ref{lem:star-smoothing} applied to
+\eqref{eq:star-sides} with $A=Y$, and by \eqref{eq:star-input},
+\[
+ rY_i+o(1)=\mathbb E[Z_i\mid W,Y,U_{-i}]
+          =k\big(Y_i+\mathbb E[X_i\mid W,Y,U_{-i}]\big).
+\]
+Thus $\mathbb E[X_i\mid W,Y,U_{-i}]=cY_i+o(1)$.
+At $W,U_{-i}$ the same lemma applied to \eqref{eq:star-fair}
+gives $\mathbb E[Z_i\mid W,U_{-i}]=o(1)$. Averaging the first
+display therefore yields $\mathbb E[Y_i\mid W,U_{-i}]=o(1)$.
+Given $W,Y,U_{-i}$ the probability of $X_i=x$ before observing
+$U_i$ is $(1+cxY_i)/2+o(1)$, and the likelihood of $U_i=e$ given
+also $X_i=x$ is exactly $(1+esk(x+Y_i))/2$. It follows that the
+limiting one-site model has a fair output $e$ and branch law
+\begin{equation}
+ \Pr(x,y\mid e)=\tfrac14\big(1+cxy+esr(x+y)\big).
+ \label{eq:star-branch}
+\end{equation}
+Given $y,e$, the two leaf signs are drawn independently from the
+conditional law in this table. Indeed, Bayes' formula for a leaf
+given the whole $W,Y,U$ uses the preceding one-site prior and
+likelihood. Its denominator is bounded below by $(1-2k)/2$.
+The two posterior probabilities can thus be multiplied with
+vanishing mean error, which proves the joint assertion.
+
+\paragraph{The channel given all three words.}
+Let $D=(W,Y_1)$ temporarily. At fixed $D,U_{-i}$ write
+$P_0(e)=\Pr(U_i=e\mid D,U_{-i})$ and
+$P_j(e)=\Pr(U_i=e\mid D,U_{-i},X_j)$. Conditional independence of
+the draws given $D,U$ and Bayes' rule give
+\[
+ \Pr(U_i=e\mid D,U_{-i},X_1,X_2)
+  =\frac{P_1(e)P_2(e)/P_0(e)}
+         {\sum_{e'=\pm1}P_1(e')P_2(e')/P_0(e')}.
+\]
+The numerators $P_j(e)$ in the likelihood ratios are the exact
+probabilities of $B(sk(X_{ji}+Y_{1i}))$. The denominator
+$P_0(e)$ differs in mean by $o(1)$ from the probability of $e$
+under $B(srY_{1i})$, by smoothing. All these probabilities are
+bounded away from zero, including the actual prior by the original
+channel. Taking half log odds gives the reference field
+\[
+ F_{s,i}=\tfrac12H(2sk)(X_{1i}+X_{2i})
+                      +[H(2sk)-H(sr)]Y_{1i}.
+\]
+The expected one-site divergence to $B(\tanh F_{s,i})$ tends to
+zero by continuity and the uniform bounds. The reference field is
+known from the three words. Dropping future observation signs by
+convexity and summing by the divergence chain rule proves that $U$
+given $W,X_1,Y_1,X_2$ is close to the product of these means.
+
+\paragraph{Regeneration and projections.}
+Take $s\uparrow1$ sufficiently slowly with $n$ so that the
+preceding limits hold along a common sequence. This is possible
+by taking a sequence of fixed $s$ tending to one and increasing
+the length threshold for each successive value until the finitely
+many normalized errors tend to zero. Replacing $F_{s,i}$ by
+$F_{1,i}$ in the product comparison costs $o(n)$ in cross entropy
+by uniform continuity. Lemma~\ref{lem:star-coupling} therefore
+permits replacing $U$ by an observation $\widetilde V$ whose law,
+given $W,X_1,Y_1,X_2$, is exactly the product of means
+$\tanh F_{1,i}$, changing $o(n)$ coordinates in expectation.
+This specifies a new joint law on these words irrespective of
+which coupling realizes the replacement.
+
+For each $j=1,2$, the single branch before replacement can be
+coupled with the original $(W,X,Y,Z)$ by the smoothing operation.
+The expected number of changes between its original observation
+and $U$ is $n(1-s)/2=o(n)$. Composing this coupling with the one
+for regeneration gives $o(n)$ changes on that branch. Thus
+$\mathsf H(X_j,Y_1\mid W,\widetilde V)=o(n)$ by
+\eqref{eq:star-recovery} and the difference-pattern entropy bound.
+In particular
+\[
+ \mathsf H(X_1,Y_1,X_2\mid W,\widetilde V)=o(n).
+\]
+Applying Lemma~\ref{lem:star-coupling} to both single branches
+also gives every product comparison in the following table.
+A projection means the indicated additional conditioning beside
+$W$. The means use the original sign orientation.
+\begin{equation}
+\begin{array}{c|c}
+ \text{projection} & \text{reference mean at }i\\ \hline
+ \varnothing & 0\\
+ A\in\{X_1,Y_1,X_2\} & r A_i\\
+ (X_j,Y_1),\quad j=1,2 & k(X_{ji}+Y_{1i})\\
+ (X_1,Y_1,X_2) & \tanh\{\kappa(X_{1i}+X_{2i})+
+                                  (2\kappa-\eta)Y_{1i}\}
+\end{array}
+\label{eq:star-projections}
+\end{equation}
+The last row is exact. The limiting one-site law is
+\eqref{eq:star-branch} at $s=1$ with the two independent
+conditional draws, since the probability of a change at a
+uniform position tends to zero. The entire experiment is invariant
+under interchanging the leaves by construction.
+
+\subsection{The first restriction and the two-leaf posterior}
+
+Apply Lemma~\ref{lem:star-restriction} to $\widetilde V$ with
+labels consisting of $W$ together with each subset of the three
+words. Include the preceding divergence and recovery errors in
+$a_n$. Set
+\[
+ W_0=(W,S,\widetilde V_{S^c}),\qquad V=\widetilde V_S,\qquad
+ L=(X_1,X_2).
+\]
+The input words remain whole, and $i$ now denotes a uniformly
+chosen member of $S$, known in all local conditioning. All
+comparisons in \eqref{eq:star-projections} hold at scale $N=|S|$
+with $W_0$ in place of $W$, and
+$\mathsf H(X_1,Y_1,X_2\mid W_0,V)=o(N)$.
+The product in the last row remains exact because the retained
+observations are conditionally independent of the omitted ones
+given the three words and the original label.
+
+Orient signs by the first leaf. Write
+$x=X_{1i}$, $\ell=xX_{2i}$, $y=xY_{1i}$ and define
+\begin{equation}
+ h_{\ell y}=\tanh\{\kappa(1+\ell)+(2\kappa-\eta)y\},
+ \qquad m=m_i=\mathbb E[xV_i\mid W_0,L,i].
+ \label{eq:star-channel}
+\end{equation}
+The conditional law of $V$ given $(W_0,L)$ is close to the product
+of means $X_{1i}m_i$ by the restriction lemma. Each $m_i$ is known
+at this conditioning for the specified index, since $S$ is in $W_0$. At the full
+conditioning the oriented mean is exactly $h_{\ell y}$. Since
+$2\kappa>\eta$, one has $h_{\ell,-}\le m\le h_{\ell,+}$ and
+\begin{equation}
+ \Pr(y=1\mid W_0,L,i)=\pi_+(m)
+     =\frac{m-h_{\ell,-}}{h_{\ell,+}-h_{\ell,-}},\qquad
+ \pi_-(m)=1-\pi_+(m).
+ \label{eq:star-pi}
+\end{equation}
+Here and below the dependence of $\pi_\pm$ on $\ell$ is implicit.
+
+For the limiting class probabilities and conditional means put
+\begin{equation}
+ \begin{gathered}
+ P=\tfrac12\left(1+c^2+\frac{(1-c^2)^2 k^2}{1-r^2}\right),\\
+ p_+=P,\qquad p_-=1-P,\qquad \mu_+=r/P,\qquad \mu_-=0,\\
+ \Pr(\ell=\pm1)=p_\pm+o(1),\qquad
+ \mathbb E[m\mid\ell]=\mu_\ell+o(1).
+ \end{gathered}
+ \label{eq:star-moments}
+\end{equation}
+Indeed in the limiting scalar branch orient instead by its center.
+The oriented leaf and observation have means $c,r$ and covariance
+$r-cr=k(1-c^2)$. The observation is binary, so the conditional
+leaf mean is an affine function of the observation with slope
+$k(1-c^2)/(1-r^2)$. Its second moment equals the sibling overlap
+by conditional independence, giving $2P-1$. Finally,
+$\mathbb E m=\mathbb E[X_{1i}V_i]=r+o(1)$ and
+$\mathbb E[\ell m]=\mathbb E[X_{2i}V_i]=r+o(1)$ by iterated
+expectation and the two branch laws. This proves
+\eqref{eq:star-moments}.

@@ -1,0 +1,18 @@
+Both two-stage contractions verified
+Exact weighted intercept 174112587/5147500000000
+For each certificate report (leaf count, maximum subdivision depth)
+Aggregate 0 (2, 1)
+Row contraction 0 0 (58, 11)
+Pointwise 0 0 0 (42, 7)
+Pointwise 0 0 1 (46, 8)
+Row contraction 0 1 (1, 0)
+Pointwise 0 1 0 (51, 8)
+Pointwise 0 1 1 (52, 7)
+Aggregate 1 (2, 1)
+Row contraction 1 0 (886, 11)
+Pointwise 1 0 0 (41, 9)
+Pointwise 1 0 1 (45, 8)
+Row contraction 1 1 (613, 10)
+Pointwise 1 1 0 (48, 9)
+Pointwise 1 1 1 (47, 7)
+All four-vertex inequalities verified

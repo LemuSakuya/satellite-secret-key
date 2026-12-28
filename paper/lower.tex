@@ -1,0 +1,749 @@
+\section{A construction for the satellite source}\label{sec:lower}
+
+\begin{theorem}\label{thm:lower}
+For the binary satellite source with independent samples and crossover
+probabilities $1/5,1/5,3/20$, the capacity with unrestricted
+authenticated public discussion satisfies
+\[
+ C_{\rm SK}\ \ge\ \frac{180724134664912857974}{10^{22}}
+       =0.0180724134664912857974
+\]
+secret bits per original triple.
+\end{theorem}
+
+We give the construction and its rate calculation. The coding and
+secrecy statements used here are proved in Section~\ref{sec:coding}.
+The main choice is to keep a parity across several successful
+comparisons. Such a parity can itself contribute to the key. Whether
+it becomes recoverable from the direct answers also changes which
+experiments we perform on the constituent samples.
+
+Throughout this section addition of bits means addition modulo two.
+If $w$ is an integer and $x$ is a word, $wx$ denotes the binary inner
+product with the mask $w$, starting with the least significant bit.
+The support of a mask is the set of its nonzero coordinates.
+A \emph{direct} comparison sends the two local values publicly.
+A \emph{coded} comparison is a status call on the same two bits.
+It teaches both local values to both terminals and reports their
+difference publicly. The first value in each coded comparison is
+retained for joint extraction. If the direct answers of a call
+determine its first value, the procedure may designate that value
+as public for use later. We charge the conditional entropy of direct
+answers and the full lengths of all bins. In particular the
+comparison of two parities does not require a previously shared
+secret bit.
+
+\subsection{Two stages of matching}
+
+Write $X,Y,Z$ for the original sample in bits. Put $D=X+Y$ and
+$N=X+Z$. With $p=0.68$ we have
+\[
+ \Pr(D=0)=p,\qquad
+ (\Pr(D=i,N=j))_{i,j=0}^1=\frac1{100}
+   \begin{pmatrix}55&13\\16&16\end{pmatrix}.
+\]
+The bit $X$ is uniform independently of $(D,N)$. Partition the
+samples into disjoint pairs. A pair is good if the local parities
+agree, an event of probability $s=p^2+(1-p)^2=0.5648$.
+When its parity has been made public, a good pair supplies one
+\emph{screened position}. Keep its first symbol, again denoted by
+$X$, and correct the second reading by the parity. The two readings
+are $X+n$ and $X+n+t$. In columns $n+2t=0,1,2,3$ the masses are
+\begin{equation}\label{eq:screen}
+ \Pr(D,n,t)=\frac1{5648}
+ \begin{pmatrix}3025&169&715&715\\256&256&256&256\end{pmatrix}_{D,n+2t}.
+\end{equation}
+Indeed the original two discrepancies are equal and the entries are
+products of the respective entries of the same row of the original
+table. Thus $v=\Pr(D=1\mid\text{good})=64/353$. On a bad pair
+the first discrepancy is fair. The first symbols are independent
+of the local parity on Alice's side and of the noise data.
+
+Use the following operation on two independent children whose
+representatives are fair bits on Alice's side. Each terminal sends
+the sum of its own two representatives. The sum of the messages
+indicates whether the child discrepancies coincide. On agreement
+keep the first representative and the public offsets to the two
+children. Otherwise disclose both child values on each side, release
+their constituent words for separate processing and retry with fresh
+children. For starting error $x$ define
+\begin{equation}\label{eq:doublings}
+ \pi_1=x,\quad l_1=1,\quad h_j=(1-\pi_j)^2+\pi_j^2,\qquad
+ \pi_{2j}=\frac{\pi_j^2}{h_j},\quad l_{2j}=\frac{2l_j}{h_j}
+ \quad(j=1,2).
+\end{equation}
+Here $l_j$ is the mean input count for one completed child of size
+$j$. The formula follows by adding the mean cost of the first
+attempt and $(1-h_j)l_{2j}$ for retrying. It allows dependence of
+the cost of that attempt on its outcome. Given the disclosed sum,
+the surviving first bit is fair independently of both errors.
+Induction gives the common discrepancy prior and conditional
+independence of the constituent experiments given the representative,
+the public offsets and that discrepancy.
+
+First apply \eqref{eq:doublings} to the raw pair parities at
+$x=1-s$. Write $(\theta,\ell)=(\pi_4,l_4)$. All good positions
+from failed attempts form an ordinary stream of frequency
+\[
+                   u=s/2-2(1-\theta)/\ell.
+\]
+Indeed the expected number of good raw pairs consumed per completion
+is $s\ell$, by summing the good indicators with the event that a
+pair is read, which is decided before reading it. A completed good
+group accounts for four of these positions. Divide by $2\ell$
+to normalize by original triples.
+
+A completed group announces the two local total parities on the
+word of its four first symbols. Write $H=15$, and let $e$ be
+the discrepancy of these totals. For a good group put
+\[
+ P_0=\frac{1+(1-2v)^4}{2},\qquad P_1=1-P_0.
+\]
+For a bad group the total discrepancy is fair. Within each class
+$e$ compare the two representatives of successive completed groups
+by the same sum test. On failure the good member is an open
+quartet of class $e$. On success there is a common representative,
+of type $E$ at $e=0$ and type $O$ at $e=1$. Define
+\begin{equation}\label{eq:matchedcounts}
+ a_e=(1-\theta)P_e,\qquad b=\theta/2,\qquad
+ m_e=\frac{a_e^2+b^2}{4\ell(a_e+b)},\qquad
+ q_e=\frac{b^2}{a_e^2+b^2}.
+\end{equation}
+The frequency is $m_e$ and the conditional error is $q_e$.
+In fact there are $(a_e+b)/(4\ell)$ comparisons per sample
+in this class and the success probability is
+$(a_e^2+b^2)/(a_e+b)^2$.
+
+Separately form four-symbol words in the ordinary stream.
+Keep their total parities hidden initially and use
+\eqref{eq:doublings} at $x=P_1$. Write $(q_*,d_*)=(\pi_4,l_4)$
+for this second application. Its completed representatives have
+type $P$, with frequency $\lambda=u/(4d_*)$. Failed attempts
+return all their words as open quartets. With $Q_0=1-q_*$,
+$Q_1=q_*$, the open frequencies are
+\begin{equation}\label{eq:opencounts}
+ f_e=\frac{uP_e}{4}-4\lambda Q_e+\frac{a_e b}{2\ell(a_e+b)},
+ \qquad f_e+4\lambda Q_e+2m_e(1-q_e)=\frac{sP_e}{8}.
+\end{equation}
+The first equality follows by the same stopped-count argument
+and by counting the good member of a failed first-level match.
+The second accounts for each good position exactly once.
+
+\subsection{The open experiments}
+
+Write $X,Y,D$ for the four-symbol words, with $D=X+Y$.
+Given the public total and its discrepancy, $X$ is uniform
+in its parity class and $D$ has masses proportional to
+\[
+             M(d)=4624^{4-|d|}1024^{|d|},\qquad Hd=e.
+\]
+At $e=0$ code $A=3X$. If its discrepancy is zero, also code
+$B=5X$. In the order failure at $A$, failure at $B$, and
+success at both, the final discrepancy sets are
+\[
+ \{5,6,9,10\},\qquad \{3,12\},\qquad \{0,15\}.
+\]
+At $e=1$ directly compare row 3. Exactly one pair has agreeing
+parities. Code $C$, the first bit of that pair. With
+$\tau=1024^2/(4624^2+1024^2)$, the three discrepancy priors are
+\[
+     \rho=\frac{[2v(1-v)]^2}{P_0},\qquad
+     \rho_B=2\tau(1-\tau),\qquad \rho_C=\tau .
+\]
+For example, conditional on the first success of the even
+branch both pairs have even discrepancy. Their first discrepancies
+are independent with common prior $\tau$.
+
+On $\{0,15\}$ the remaining degree of freedom is the first
+symbol of $X$. Alice translates the whole word by adding the
+same independent Bernoulli bit of parameter $\eta=28261/10^8$
+to all four symbols. The previous rows are unchanged. Conditioned
+on them, the remaining discrepancy before translation has
+probability $\epsilon=32^8/(68^8+32^8)$ of one. At discrepancy
+zero the eight readings are independent binary symmetric
+observations of the remaining symbol at crossover $13/68$.
+At discrepancy one all eight are fair. Put
+\[
+ v_j=\frac{55^{8-j}13^j+16^8}{68^8+32^8}.
+\]
+An ordered reading at distance $j$ has likelihood $v_j$.
+The net conditional contribution of the translated bit is
+\begin{equation}\label{eq:repetition}
+ \sum_{j=0}^8 \binom{8}{j}\frac{v_j+v_{8-j}}{2}
+ h_2\!\left(\frac{(1-\eta)v_j+\eta v_{8-j}}{v_j+v_{8-j}}\right)
+ -h_2\bigl(\epsilon+(1-2\epsilon)\eta\bigr).
+\end{equation}
+The last term pays for one-way reconciliation. This step
+leaves the individual remaining discrepancy unannounced.
+
+
+\subsection{The conditional experiments at a representative}
+
+Let $R$ be Alice's surviving representative and $\Theta$ its
+discrepancy. The offsets can be normalized publicly. At $E,O$ add
+the appropriate offsets to the second symbols of each original
+pair so that all Alice parities are $R$. In each quartet add the same four-bit public offset to the first
+and second words to set $HX_i=0$. Here and below translate Bob's
+data and the observer's readings by the same public constants.
+Given $\Theta=0$, the two words $X_i$ are independent uniform
+even words and their discrepancies have law proportional to
+$M(d)$ on $Hd=e$. The observer sees, for each word,
+\[
+               X_i+n_i,\qquad t_i+R{\bf1}.
+\]
+The second reading in this display is the sum of the two raw
+readings in each position. At $\Theta=1$ retain only the
+representative. Then each $D_i$ is uniform on $Hd=e$ and in
+one position
+\[
+ \Pr(n=a,t=b\mid D=j,\Theta=1)
+   =\tfrac12\,\nu(a+jb),\qquad
+        (\nu(0),\nu(1))=(55/68,13/68).
+\]
+Exactly one raw position has discrepancy zero, and its reading
+has the error law $\nu$. The other reading has a fair error.
+
+At $P$ there are four words. Translate by the offsets on a
+single coordinate in each word to obtain $HX_i=R$ and
+$HY_i=R+\Theta$. Conditional on these values the words are
+independent, $X_i$ is uniform on its parity class and $D_i$
+has mass proportional to $M(d)$ on $Hd=\Theta$. The observer
+sees $X_i+n_i,t_i$. Use words 1 and 2 as one pair and words 3
+and 4 as another. Their observations are independent given
+$R,\Theta$. We next specify the lower tests in the absence of
+a change of experiment.
+
+\paragraph{Two even words.}
+Write $Gx=(3x,5x)$ and $S=(GX_1,GX_2)$, a fair four-bit word
+independent of $R$ even after the public offsets are given.
+The first comparison codes mask 5 on $S$. Write $U$ for this
+comparison at $E$ and $V$ for either copy at $P$. In each case
+the discrepancy prior is $Q=2\rho(1-\rho)$. The rules are
+as follows.
+\begin{itemize}
+\item If the discrepancy at 5 is zero, code rows $1,10,2$
+in this order, stopping at the first nonzero discrepancy.
+If all four vanish, use \eqref{eq:repetition} once in each word.
+\item Otherwise directly compare row 15 on $S$. Code row 3
+if that discrepancy is zero and row 8 if it is one. Then stop.
+\end{itemize}
+For clarity, the following table gives every final event, indexing
+$(GD_1,GD_2)$ by its integer value. The order of the four bits
+is the order in $S$.
+\[
+\begin{array}{c|c|l}
+\text{coded masks in order}&\text{direct mask}&
+  \text{possible final sets}\\ \hline
+5,1& - &\{5,7,13,15\}\\
+5,1,10& - &\{2,8\}\\
+5,1,10,2& - &\{0\},\ \{10\}\\
+5,3&15&\{3,12\},\ \{6,9\}\\
+5,8&15&\{1,4\},\ \{11,14\}
+\end{array}
+\]
+For a single word the four masses of $GD_i$ are proportional
+to $4624^4+1024^4$ at zero and $2\cdot4624^2\,1024^2$ elsewhere.
+This gives the probabilities of all eight events by multiplication
+and summation.
+
+Here are explicit projections for evaluating the entropy at a
+leaf $l$. Define a noise bit $b_*$ and side information $T$ by
+\[
+\begin{array}{c|c|l}
+ & b_* &T\\ \hline
+ E,O&t_{1,0}&(t_1+b_*{\bf1},t_2+b_*{\bf1},Hn_1,Hn_2)\\
+ P&Hn_1&(t_1,t_2,H(n_1+n_2)).
+\end{array}
+\]
+The even experiment gives $T$ and $(S,R)+N_*$ with $N_*=(Gn_1,Gn_2,b_*)$. The two remaining
+coordinates of the first readings are masked by the two free
+word bits. Indeed $H,3,5,1$ form a basis on each word.
+Let $\mathcal D$ contain the ordinary direct rows in the table
+and $\mathcal A$ the coded rows together with row 16 for $R$,
+extending masks to five bits. The gross entropy at $l$ equals
+\begin{equation}\label{eq:evenprojection}
+ H(T,\mathcal D N_*,\mathcal A N_*\mid l)
+       - H(T,\mathcal D N_*\mid l).
+\end{equation}
+The observation of a uniform vector through additive noise
+is uniform independently of the noise. Giving a linear image
+of that vector therefore reveals the corresponding noise
+image, proving \eqref{eq:evenprojection}. To condition the
+lower gross on $R$, include $b_*$ also in the second entropy.
+Add twice \eqref{eq:repetition} on the leaf $\{0\}$ in either
+calculation. Given all the preceding values, the two remaining
+bits on that leaf have independent repetition experiments.
+
+\paragraph{Two odd words.}
+Now directly compare $G(X_1+X_2)$ with $G(Y_1+Y_2)$. Their
+discrepancy is $f=G(D_1+D_2)$. The columns of $G$, viewed as
+two-bit labels, are $3,1,2,0$. For any odd word $d$, $Gd$ is
+the label of the unique minority position, since the sum of
+all columns is zero. Let $\pi_f$ permute positions by adding
+$f$ to their labels. Then
+\[
+ G\pi_f x=Gx+fHx,\qquad
+ L=X_{1,0}+(\pi_f X_2)_0 .
+\]
+Code the row $L$. The aligned discrepancy words agree exactly
+when they have the same weight, and are complements otherwise.
+The minority label is uniform independently of the weight.
+Consequently $f$ is uniform and the discrepancy $J_L$ on $L$
+has probability $2\tau(1-\tau)$ of one for every $f$.
+Complementing one entire word preserves all previous rows and
+toggles $L$, proving fairness. Importantly, the two public
+comparisons use the original coordinates. Permuting their
+second word would introduce a term $fR$ at $P$.
+
+Adjoin $G(n_1+n_2)$ to $T$ and put
+$N_L=n_{1,0}+(\pi_f n_2)_0$. The resulting observation is
+$T,R+b_*,L+N_L$ given $f,J_L$. The two parity rows, the two
+public rows and $L$ have rank five, leaving three independent
+uniform coordinates that mask the remaining noise. In particular
+the lower gross conditional on $R$ is
+\[
+ H(T,b_*,N_L\mid f,J_L)-H(T,b_*\mid f,J_L).
+\]
+For fixed labels let $x,y,z,w$ be the masses of $(b_*,N_L)$
+in order $00,01,10,11$. The representative has likelihoods
+$(x+y,z+w)$. An independent reading of that representative
+with likelihoods $(i,j)$ gives likelihoods
+$(ix+jz,iy+jw)$ for the row noise, with the other orientation
+obtained by interchanging $i,j$. This also gives the rule for
+combining the readings of the two pairs at $P$.
+The same projection applies to an even row with previously
+disclosed noise coordinates appended to $T$. All these tables
+are formed by multiplying \eqref{eq:screen} over the relevant
+positions, selecting the given discrepancy event and summing
+over coordinates absent from the projection.
+
+Denote the joint gross at a successful first-level representative
+by $H_e^+$, the representative entropy on failure by $H_e^-$,
+and the gross of one pair conditional on its representative by
+$\Gamma_e$. The last quantity is the same in the two levels,
+since conditioning on the representative permits the same
+translations. Some intermediate values, rounded for orientation,
+are
+\[
+\begin{array}{c|rrr}
+ e&H_e^+&H_e^-&\Gamma_e\\ \hline
+ 0&2.5924217701&1&2.0785210504\\
+ 1&1.1731871323&\geq 0.9961706587&0.5486483537
+\end{array}
+\]
+At $P$ let $h_e^*$ denote the entropy of its representative
+through both pair observations conditional on $\Theta=e$.
+Each pair contributes its own lower gross conditional on $R$.
+
+
+\subsection{Status procedures and continuation values}
+
+Apply the charge $J(q,W_0,W_1;c_0,c_1)$ of
+Lemma~\ref{lem:status}. Here $q$ is the discrepancy prior at
+the given stage and $W_z$ is the observation on the tested bit
+given discrepancy $z$. The credit $c_z$ is a reduction of the
+later charge when the actual value can be recovered from direct
+messages. The following rules specify the linear comparisons to
+which this estimate is applied. All primary decisions depend
+only on earlier discrepancies. Observations include the final
+labels when computing an entropy, and decisions use the mixture
+over all labels still unknown at that stage.
+
+\paragraph{Four inputs.}
+The positions may have different priors $p_i$. Directly compare
+15. If the total discrepancy is odd, directly compare 3 and
+the first position in the pair with odd discrepancy. Code
+the first position in the even pair. If the total discrepancy
+is even, code 3. When the latter discrepancy is one, compare
+1 and 4 directly. Otherwise code 5 and finish with 1, making
+this last comparison directly if 5 has odd discrepancy and
+coding it otherwise. Thus for each of the sixteen patterns $d$
+the four masks have full rank. For instance, in the last case
+$15,3,5,1$ are independent. Use pattern weights
+$\prod_i p_i^{d_i}(1-p_i)^{1-d_i}$.
+
+\paragraph{Eight inputs.}
+Apply this rule to the first rows $A$ of eight open even
+quartets, with prior $\rho$ at every position. Directly compare
+255. If its discrepancy is odd, directly compare 15 and
+complete each half by the four-input rule starting after its
+total is known. Otherwise code 15. Again complete both halves
+separately if 15 has odd discrepancy. In the remaining case
+code 51. Directly compare 3 if 51 has odd discrepancy and code
+3 otherwise. The two answers for every one of $3,12,48,192$
+now follow, since
+\[
+  12=15\mathbin{\oplus}3,\quad 48=51\mathbin{\oplus}3,\quad
+  192=255\mathbin{\oplus}15\mathbin{\oplus}48
+\]
+where $\oplus$ acts on integer masks. In each of these four
+pairs compare its first position directly at odd discrepancy
+and by coding at even discrepancy. The four pair totals and
+their first positions determine all eight bits. This proves
+full rank also in the last branch. The certificate checks
+every pattern in both procedures.
+
+\paragraph{Pricing the intersecting masks.}
+For a fixed final pattern $d$ let $\mathcal H_d$ be the span
+of the direct masks of this primary procedure. It excludes
+direct answers internal to coded calls. Charge a basis of
+disjoint minimal supports in $\mathcal H_d$ first. With $K$
+initially this span, adjoin every earlier coded row accepted
+as directly known. For the current coded row $w$ the possible
+observations are supplied by masks in $w+K$.
+Remove known individual positions and identify positions $i,j$
+if $2^i\oplus2^j\in K$. Align the readings within each class
+using the known offsets, and reduce each mask by its parity
+on the classes. For the eight-input calculation erase a reading
+on an erroneous input. On clean inputs retain the actual
+subsequent $B$ discrepancy. Discard candidate masks containing
+a class with no usable reading. Among inclusion-minimal remaining
+masks take disjoint ones greedily in order of increasing upper
+entropy, resolving ties by the integer mask. Combine their
+readings, using an erasure for the empty selection. In the
+four-input calculation the minimal masks are disjoint except
+when two pairs have known sums and a tested row crosses both
+pairs. In this case first combine the two readings in each
+pair, then take their parity. Section~\ref{sec:coding}
+justifies the observation rules.
+
+At a given comparison let $a_z$ and $b_z$ be the expected
+remaining charges without and with the current row adjoined
+to $K$, respectively. Backward evaluation takes
+\[
+ (1-q)a_0+qa_1+
+ J\bigl(q,W_0,W_1;(a_0-b_0)_+,(a_1-b_1)_+\bigr).
+\]
+The initial direct basis has already been charged.
+At coded masks 15 and 51 of the eight-input procedure also
+try the four-input rule on independent repetitions at the
+same address, with the two singleton credits and zero credit
+for larger groups. Take the smaller certified charge. For this
+additional option round reliabilities and retained masses down
+to multiples of $2^{-80}$ and assign the missing mass to
+erasure. Thinning and independently flipping an observation
+sign realize this degradation. In the four-input calculations
+the individual and parity readings use 64 reliability intervals
+and combined readings use 128.
+
+\paragraph{Continuation at the open quartets.}
+For each position $i$ with $d_i=0$ in an eight-input block define
+\[
+ h_i=\min\{|w|: w\in K,\ w_i=1,\;
+           \operatorname{supp}(w)\cap\operatorname{supp}(d)
+                    =\varnothing\},
+\]
+setting $h_i=0$ if the set is empty. Write $L_h$ for the
+individual charge of $B$ with this information. At $h=0$ the
+first answer has no additional reading. At $h=1$ it is known.
+Otherwise the other $h-1$ clean entries in the chosen mask
+supply an observation of their XOR, and hence of the first
+answer. Use the joint likelihood of the first and second
+rows, projected as in \eqref{eq:evenprojection}, with this
+extra reading. For $B,C$ an error may be priced with an
+erasure. Write $L_C$ for the individual charge of $C$.
+The terminal charge in the eight-input recursion is
+$-\sum_{i:d_i=0}(L_0-L_{h_i})$.
+
+For an open quartet let $G_e^{\rm op}$ denote its gross
+including the residual contribution \eqref{eq:repetition}
+where applicable. More explicitly, on a final discrepancy
+set $l$ with public masks $D'$ and coded masks $A'$ the
+row contribution is
+\[
+ H(t,D'n,A'n\mid l)-H(t,D'n\mid l).
+\]
+At even parity take $D'=(15)$ and $A'=(3)$ or $(3,5)$.
+At odd parity interchange the halves if needed so the first
+half is even, and take $D'=(3,12)$ and $A'=(1)$. The two
+possible discrepancy sets after this interchange are
+$\{4,8\}$ and $\{7,11\}$. Average by their respective masses.
+Let $F_A$ be the eight-input charge per position including
+the terminal reduction. This gives
+\begin{align*}
+ F_A&<0.524128929742782,\\
+ V_0&=G_0^{\rm op}-F_A-(1-\rho)L_0>0.3100735842554136,\\
+ V_1&=G_1^{\rm op}-L_C>0.1147650318388497 .
+\end{align*}
+
+\paragraph{Separate representative procedures.}
+For $E$ use sixteen independent inputs and for $O$ use eight.
+Disclose the total. At a node of odd discrepancy split into
+halves of sizes $\lfloor n/2\rfloor$ and $\lceil n/2\rceil$,
+directly disclosing the first half's total. At even discrepancy
+code the first singleton and pass to the remaining $n-1$
+positions. A singleton with total known needs no further
+comparison. The residual groups and accepted removals use
+\eqref{eq:codingrecursion}, including the correction of
+Lemma~\ref{lem:virtual}. A clean residual group of size $j$
+supplies an additional reading of each member through the
+other $j-1$ observations. For $2\le j\le8$ use the positive
+part of the resulting reduction in lower charge, capped at
+the preceding size's credit. Use zero for larger groups.
+The separate $P$ procedure uses the four-input comparisons,
+retaining both error types in the observation of the surviving
+group. Combine an available representative reading with that
+of the other pair and reduce to sixteen reliability intervals
+for the lower calculation.
+
+At the even lower tests choose the least certified charge
+between the ordinary call and the applicable additional rules.
+At mask 5 these include a four-input splitting procedure and
+the four-input intersecting comparisons. At mask 10 with
+no preceding designated lower row allow the eight-input
+splitting procedure, erasing the reading on error and retaining
+the singleton credit on success. Prices on the other branches
+follow the tested rows in their given order, using the
+continuation fee difference at each designation. In particular
+a later comparison can retain evidence about the representative
+and the preceding mask 5 jointly, by projecting their two
+noise coordinates together with the current one.
+
+\paragraph{Changing the lower comparisons.}
+For $E,O$ write $F_e^{\rm low}$ for the charge on a successful
+pair without an additional reading of the representative.
+If its value is directly known, replace the entire lower
+experiment by two open quartets \emph{before} starting its
+lower tests. Lemma~\ref{lem:switch} permits the old observation
+law in pricing the representative. The singleton credit at
+$\Theta=0$ is therefore
+\[
+             \bigl(F_e^{\rm low}-\Gamma_e+2V_e\bigr)_+ .
+\]
+Use an upper endpoint for the subtracted $\Gamma_e$. At
+$\Theta=1$ there are no lower tests. Write $F_e^*$ for the
+charge per lower pair at $P$, using the other pair as a reading
+of $R$, and put $B_e^*=2(\Gamma_e-F_e^*)$. Direct knowledge of
+the representative now permits four open quartets. The
+respective credits for $\Theta=0,1$ are
+\[
+       4V_0-B_0^*,\qquad 4(V_1+\delta)-B_1^*,
+\]
+where $\delta$ is the minimum mixed saving established below.
+Here the same assigned $B_e^*$ is canceled in full. At a
+nonsingleton use the best permitted reading among the known
+XORs supported on remaining members alone. In particular no
+entry whose experiment has changed supplies an observation
+in another member's later comparison.
+
+
+\subsection{Joint calls at different levels}
+
+The assignments below use independent copies of each earlier
+experiment, with separate queues for the different positions
+in a parent block. First process the $E$ representatives. For
+each eligible list of $U$ rows allocate the fraction $21/50$
+to calls in order $(P,U,P,U)$ and $29/50$ to calls in order
+$(P,U,U,U)$. Remaining $P$ representatives use their separate
+procedure. This determines which $V$ rows are needed.
+Use calls $(O,V,O,V)$ and process the remaining $O$ entries
+separately. Each joint call uses the four-input rule, with
+the option of separate calls for the same populations.
+Finish the remaining lower tests at their respective addresses.
+
+A joint call permits a further saving on two directly unknown
+clean members with a publicly known XOR. Each can use the
+other's reading for the appropriate later charge. In this
+calculation a representative receives the basic reading on
+the row, omitting signals external to its own experiment.
+The row receives the clean representative reading. Two rows
+can likewise exchange readings in a separate four-input call.
+On this branch reduce any external representative reading to
+sixteen reliability intervals and the earlier row reading to
+eight. An $O$ entry uses eight intervals for the $V$ reading.
+A $P$ entry uses sixteen after combining the $U$ reading with
+that of its other pair. These are entropy estimates on data
+already present. They require no further messages.
+
+Evaluate costs in reverse order of dependence. Write
+$F_E,F_O,F_P$ for the separate representative charges net
+of the applicable continuation savings. For a fixed address
+let $M_{\sigma}$ be the total charge for a four-input call
+in order $\sigma$, including its savings. Denote the separate
+charges at the first lower rows by $J_U,J_V$. Use
+\begin{align*}
+ J'_V&=\min\{J_V,(M_{OVOV}-2F_O)/2\},\\
+ J'_U&=\tfrac{21}{50}\min\{J_U,(M_{PUPU}-2F_P)/2\}\\
+     &\quad+\tfrac{29}{50}\min\{J_U,(M_{PUUU}-F_P)/3\}.
+\end{align*}
+Compute $F_O$ first, then use $J'_V$ in the two even lower
+pairs at $P$, including the variants with additional readings.
+This determines $F_P$. Use $J'_U$ in all the corresponding
+lower fees at $E$. The subtracted representative fees remain
+in the total below. For example the assigned cost of an
+$OVOV$ packet is exactly $2F_O+2J'_V$, the lesser of the two
+available budgets. In particular the same saving is never
+assigned to both of its input types.
+
+\subsection{Supply inequalities and the last mixed comparisons}
+
+For each primary procedure count the clean positions already
+known individually from its primary direct span, before any
+optional designations. For an assigned set $I$ of representative
+positions in a procedure $\sigma$ this fraction is
+\[
+ z(\sigma,I)=\sum_d \Pr_\sigma(d)\frac1{|I|}
+       \sum_{j\in I}{\bf1}\{d_j=0,\ 2^j\in\mathcal H_d\}.
+\]
+Here $j$ starts at zero. Compute the sum with the product
+weights specified above. For instance the four-$P$ case
+gives $q_*(1-q_*)[q_*^2+(1-q_*)^2]+5q_*^2(1-q_*)^2/4$.
+For the separate splitting procedures the same sum can be
+computed by propagating the count of singleton groups along
+the right child separately from the other groups. A coded
+first singleton joins that last group and prevents it from
+remaining a singleton. A direct split leaves all the first
+child's groups separate. This is precisely the disjoint
+partition of the primary direct masks.
+
+Let $z_E$ be the separate sixteen-input fraction, $z_O$ the
+minimum over the separate eight-input procedure and $OVOV$,
+and $z_P$ the minimum over $PPPP$, $PUPU$ and $PUUU$. With errors
+included in the denominator the certificate gives
+\[
+ z_E>0.05590627,\qquad z_O>0.09627930,\qquad z_P>0.14469999 .
+\]
+Each choice of joint or separate procedure is made before
+the entries' discrepancies are revealed, so these minima
+are simultaneous guarantees. The rates of $U,V$ entries
+are bounded above by
+\[
+ u_{\max}=m_0(1-q_0-z_E),\qquad
+ v_{\max}=2\lambda(1-q_*-z_P).
+\]
+The first two assignments use one $P$ per $U$ and one $P$
+per three $U$'s, respectively. The third uses one $O$ per $V$.
+The margins are
+\begin{equation}\label{eq:lowerquota}
+ \lambda-\tfrac{46}{75}u_{\max}>0.00000661,\qquad
+ m_1-v_{\max}>0.00015168 .
+\end{equation}
+
+Reserve open even and odd populations of sizes per original
+triple
+\[
+ w=f_0+2m_0z_E+4\lambda z_P,\qquad t=f_1+2m_1z_O.
+\]
+The additional switched odd population at $P$ is at most
+$4\lambda q_*$. The available $B$ positions suffice since
+\[
+                (1-\rho)w-\tfrac8{10}(t+4\lambda q_*)
+                       >0.00053095.
+\]
+One mixed call consumes eight $B$ entries of the same actual
+class $h$ and ten $C$ entries, with independent predecessor
+experiments. We specify its two finite sets of splits by the
+arrays in \texttt{lower/rules.json}, using the second array for
+$h=1$ and the first for all other $h$. The following decoding
+of the arrays also defines the mathematical procedure without
+any optimization over possible trees.
+
+Begin at counts $a=(8,10)$ with flag $d=1$, directly announcing
+both totals. Given counts $a$, flag $d$ and total discrepancy
+$s'$, read the operation and the first child's counts $b$.
+Select the first available positions of each type in those
+counts. Put
+\[
+ P_z(a)=\tfrac12\bigl[1+(-1)^z(1-2\rho_B)^{a_1}
+                                      (1-2\rho_C)^{a_2}\bigr].
+\]
+The first child's discrepancy $z$ has probability
+$P_z(b)P_{s'+z}(a-b)/P_{s'}(a)$. Operation \texttt{d}
+directly announces the first child's totals and recurses with
+flags $1,d$. Operation \texttt{h} codes the first child, always
+a singleton, and recurses on the second with flag zero.
+In both cases subtraction gives the second child's totals.
+At a singleton stop. Price the direct residual groups and
+the auxiliary calls by \eqref{eq:codingrecursion}. To obtain
+their peer readings, take a clean $B$ observation reduced to
+128 reliability intervals and an unchanged clean $C$
+observation, erasing either on error. Form peer XORs with
+$C$ entries first, reducing to 64 intervals after each XOR.
+Combine with the current observation using 128 intervals.
+The debit for removal uses the fuller reading before the
+last reduction as in Lemma~\ref{lem:virtual}.
+
+Let $M_h$ be this mixed charge. With
+$\delta_h=(8L_h+10L_C-M_h)/10$ and $\delta=\min_h\delta_h$,
+the following are lower endpoints per $C$.
+\[
+\begin{array}{c|c@{\qquad}c|c@{\qquad}c|c}
+ h&\delta_h&h&\delta_h&h&\delta_h\\ \hline
+ 0&0.00317871642070&3&0.00321888393301&6&0.00318288469585\\
+ 1&0.00344241193131&4&0.00319841591085&7&0.00318054432024\\
+ 2&0.00324681112059&5&0.00318794053564&8&0.00317948138927
+\end{array}
+\]
+To allocate the saving before the later designations, compute
+the original clean witness size $g$ by replacing $K$ by
+$\mathcal H_d$ in the definition of $h_i$. Let $s_g$ be its
+clean mass per $A$ input, summing over all 256 patterns and
+averaging over the eight positions. Thus $\sum_gs_g=1-\rho$.
+For $g>0$ the eventual size satisfies $1\le h\le g$, since
+the known span only grows. Use
+\[
+ b_0=\delta,\qquad b_g=\min_{1\le h\le g}\delta_h\quad(g>0).
+\]
+Fill the first $t$ positions per sample in decreasing order
+of $b_g$, using at most $10ws_g/8$ for each $g$. Split these
+allocations by actual class for coding. Write $M$ for the sum
+of the assigned amounts times $b_g$. The additional switched
+odd entries at $P$ receive only $\delta$ through their earlier
+replacement credit. They are excluded from $M$.
+
+\subsection{Rate and certificate}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:lower}]
+With $T_0=E,T_1=O$ the net representative contributions are
+\begin{align*}
+ K_{T_e}&=(1-q_e)(H_e^+-F_e^{\rm low})+q_eH_e^--F_{T_e},\\
+ K_P&=(1-q_*)(h_0^*+B_0^*)+q_*(h_1^*+B_1^*)-F_P .
+\end{align*}
+The first term of each expression uses the conditional
+experiments before replacements. Changes in the continuation
+are already included in the representative charges. In the
+order $E,O,P$, these charges are bounded above respectively
+by $0.351512574284515$, $0.527820447783166$, and
+$0.622202785816022$. The certificate obtains the following
+lower endpoints, retaining the unrounded values for all
+products and the final sum.
+\[
+\begin{array}{c|r|r}
+ \text{population}&\text{net per member}&\text{net per original triple}\\ \hline
+ f_0 &0.3100735842554136660311&0.0061141770762304253656\\
+ f_1 &0.1147650318388497524090&0.0022303087290816893039\\
+ m_0 &0.7543161169763714198742&0.0046064545559859101247\\
+ m_1 &0.2915620393033999439399&0.0012615109953335258062\\
+ \lambda&1.1752250056976542888637&0.0037943033217678715341\\
+ \text{mixed saving}&\text{--}&0.0000656587880918636626
+\end{array}
+\]
+
+The accompanying \texttt{lower/fourfold.py} evaluates these
+finite sums from the source law. Probabilities and counts use
+rational arithmetic. Directed integer bounds use a grid of
+width $2^{-128}$. For a reliability interval, concavity of
+$h_2((1-x)/2)$ bounds the average below by the chord and above
+by the midpoint tangent, each evaluated at the exact mean
+of $x$. Convexity bounds the even moments below by powers
+of that mean. These directions permit the coarsened channels
+in the charges while retaining lower bounds on gross entropies.
+The file \texttt{lower/fourfold.txt} records the intermediate
+bounds and the supply margins.
+
+For fixed finite comparison depths, use quotas slightly below
+the limiting supplies and allow slightly more than the mean
+raw input. The law of large numbers for independent repetitions
+of the stopped experiments gives vanishing shortage probability.
+The strict inequalities in \eqref{eq:lowerquota} and the last
+mixed supply bound preserve the allocations with arbitrarily
+small slack. Section~\ref{sec:coding} implements the comparisons
+and extracts one joint secret key. Letting coding, quota and
+finite-depth slacks tend to zero gives
+\begin{align*}
+ C_{\rm SK}
+ &\ge f_0V_0+f_1V_1+m_0K_E+m_1K_O+\lambda K_P+M\\
+ &\ge 180724134664912857974/10^{22}.
+\end{align*}
+This proves achievability.
+\end{proof}

@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,array,enumitem}
+\usepackage[margin=0.94in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{deepblue}{HTML}{153C59}
+\definecolor{ink}{HTML}{174D68}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+  pdfauthor={ChatGPT and LemuSakuya},
+  pdftitle={Secret-Key Generation in a Binary Satellite Model},
+  pdfsubject={Unrestricted public discussion and strictness of the conditional mutual information bound}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape ChatGPT and LemuSakuya}
+\fancyhead[R]{\small\itshape Secret-key generation in a binary satellite model}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\small\sffamily\color{ink} INFORMATION THEORY \quad $\cdot$ \quad RESEARCH MANUSCRIPT}\\[1.2em]
+ {\LARGE\bfseries\color{deepblue}Secret-Key Generation in a Binary Satellite Model\par}
+ \vspace{0.45em}
+ {\large A Strict Converse and a Constructive Lower Bound\par}
+ \vspace{1.05em}
+ {\large ChatGPT \quad and \quad LemuSakuya\par}
+ \vspace{0.35em}
+ {\small 28 December 2026\par}
+\end{center}
+\begin{abstract}
+Two terminals and a passive observer receive independent noisy copies
+of a common fair bit, with crossover probabilities $1/5,1/5,3/20$.
+We study secret-key generation with unrestricted authenticated public
+discussion. We give a construction achieving at least
+$0.01807241346649$ bits per sample by retaining correlated parity
+answers for joint privacy amplification. For the converse we show
+that approaching the conditional mutual information would force two
+distinct product approximations of the observer's word together with
+near recovery of both terminal words. Two rounds of posterior
+resampling convert these conditions into incompatible inequalities
+for binary channels. We give a finite, computer-assisted certificate
+of this incompatibility on the full range of the conditional means.
+A second certificate gives an explicit, very small rate separation.
+The exact capacity remains undetermined.
+\end{abstract}
+
+\section{The source and the bounds}\label{sec:intro}
+
+Let $S$ be a fair bit. Alice, Bob and an observer receive
+\[
+ \begin{gathered}
+ X=S\oplus N_A,\qquad Y=S\oplus N_B,\qquad Z=S\oplus N_E ,\\
+ (\Pr(N_A=1),\Pr(N_B=1),\Pr(N_E=1))=(1/5,1/5,3/20),
+ \end{gathered}
+\]
+where $S,N_A,N_B,N_E$ are independent. The observer has the most
+accurate individual observation of $S$. Alice and Bob can nevertheless
+select blocks on which they agree with higher probability, as in
+Maurer's satellite example \cite{maurer}. We ask how many secret bits
+they can obtain per independent copy when they may discuss their
+samples interactively.
+
+For $n$ copies the terminals have independent private randomness
+and no shared key. They communicate over an authenticated public
+channel with transcript $T$, and output $K,K'$ in the same finite
+set $\mathcal K_n$. The observer sees $Z^n$ and $T$. We impose no
+bound on the discussion rate or the number of rounds. A protocol
+must terminate almost surely. Define
+\[
+ e_n=\Pr(K\ne K'),\quad
+ t_n=\tfrac12\|P_{KZ^nT}-U_{\mathcal K_n}P_{Z^nT}\|_1,\quad
+ R_n=\tfrac1n\log_2|\mathcal K_n|.
+\]
+Here $U_{\mathcal K_n}$ is the uniform law. The capacity
+$C_{\rm SK}$ is the supremum of $\liminf R_n$ over sequences
+for which $e_n,t_n\to0$. We measure rates in bits per original
+triple and write $h_2$ for binary entropy in bits.
+
+\begin{theorem}\label{thm:main}
+Let $C_0=I(X;Y\mid Z)$ in bits, $B_2=2^{8200}$,
+$B_1=2^{40 B_2}$ and $\delta=2^{-100 B_1}$. For the source and
+discussion model above,
+\begin{equation}\label{eq:bounds}
+ \frac{180724134664912857974}{10^{22}}
+ \ \le\ C_{\rm SK}\ \le\ C_0-\delta\ <\ C_0 .
+\end{equation}
+\end{theorem}
+
+The left endpoint is $0.0180724134664912857974$.
+The right endpoint agrees with $C_0=0.0343913087009891016155\ldots$
+to all the digits displayed here. The separation excludes a sequence
+of rates approaching $C_0$ but leaves a substantial interval for the capacity.
+
+\subsection{The conditional mutual information bound}
+
+Identify a bit $a$ with the sign $(-1)^a$. In sign notation put
+\[
+ \begin{aligned}
+ c&=\mathbb E[XY]=9/25,&
+ r&=\mathbb E[XZ]=\mathbb E[YZ]=21/50,\\
+ p&=(1+c)/2=17/25,& k&=r/(1+c)=21/68 .
+ \end{aligned}
+\]
+By symmetry and the three pairwise correlations,
+$\Pr(X=x,Y=y,Z=z)=(1+cxy+rxz+ryz)/8$, so that
+$\mathbb E[Z\mid X,Y]=k(X+Y)$. In the order $+1,-1$ the conditional
+table at $Z=+1$ and the resulting information are
+\begin{align}
+ P_{XY\mid Z=+1}&=\frac1{100}
+ \begin{pmatrix}55&16\\16&13\end{pmatrix},\nonumber\\
+ C_0&=\frac1{100}\left(
+ 55\log_2\frac{5500}{5041}+32\log_2\frac{1600}{2059}
+ +13\log_2\frac{1300}{841}\right).\label{eq:reference}
+\end{align}
+The table at $Z=-1$ follows by reversing both signs.
+
+For context, the usual public-discussion converse
+\cite[Theorem 1]{maurer} gives $C_{\rm SK}\le C_0$.
+Indeed append the private coins to the two local views. Given $Z^n$
+the initial mutual information of these views is $nC_0$.
+Conditioning on each new public message decreases this quantity by
+the conditional information between the message and the receiving
+view given the preceding messages and $Z^n$. At termination data
+processing bounds $I(K;K'\mid Z^n,T)$ by the remaining information.
+Fano's inequality and a coupling of the key to a conditionally
+uniform key give
+\[
+ (1-e_n-t_n)\log_2|\mathcal K_n|-h_2(e_n)-h_2(t_n)\le nC_0.
+\]
+For almost surely finite protocols one may first truncate the
+discussion with default outputs, then let the tail probability
+decrease to zero at fixed $n$. The issue in Theorem~\ref{thm:main}
+is whether the information lost along a sequence can be sublinear
+while the entire residual information becomes secret key.
+
+\subsection{A reference construction}
+
+We give a reproducible comparison with one member of the family of
+multiround parity protocols described in \cite[Theorem 2]{jmr}.
+Take two successive rounds of pairing. In each round compare local
+parities publicly and keep the first position only upon agreement.
+After the first round group the observer's two aligned readings by
+their number of errors relative to Alice. The unnormalized masses
+with identical and opposite terminal bits are respectively
+\[
+ v=(3025,1430,169),\qquad w=(256,512,256).
+\]
+These are obtained from the two rows of \eqref{eq:screen}, with the
+two possible orders of a single error combined. Set
+$a=\sum_i v_i$, $b=\sum_i w_i$, $D=a^2+b^2$,
+$u_{ij}=v_iv_j+w_iw_j$ and $\tilde u_{ij}=u_{2-i,2-j}$.
+The second success requires the two discrepancies to agree. The
+surviving bit has error $b^2/D$, and complementing it reverses the
+two error counts. One-way reconciliation and extraction thus give
+\begin{equation}\label{eq:baseline}
+ R_{2,2}=\frac{D}{40000(a+b)}
+ \left[\sum_{i,j=0}^2\frac{u_{ij}+\tilde u_{ij}}{2D}
+ h_2\!\left(\frac{u_{ij}}{u_{ij}+\tilde u_{ij}}\right)
+ -h_2\!\left(\frac{b^2}{D}\right)\right]
+ =0.00839617095719\ldots .
+\end{equation}
+Our lower endpoint is about $2.15$ times this particular rate.
+This comparison makes no optimization claim about other protocols.
+Lietz\'en, Tirkkonen and Vehkalahti \cite{ltv} also exploit parity
+values, using one-time pads for redundancy in their Algorithm~1.
+Our construction pays for reconciliation in the same joint entropy
+budget from which the final key is extracted.
+
+\subsection{Organization of the proof}
+
+Sections~\ref{sec:lower} and \ref{sec:coding} establish the lower
+bound. Section~\ref{sec:star} derives necessary conditions for
+asymptotic equality on the right of \eqref{eq:bounds} and draws
+two conditionally independent terminal words around a common third
+word. Section~\ref{sec:square} draws another copy of the center and
+compares two perturbations of the resulting observation. The
+comparisons have to hold at the same conditional means.
+Section~\ref{sec:witness} separates those conditions on their
+continuous domains. Section~\ref{sec:quantitative} gives the finite
+error bounds with a second certificate. The supplement contains
+the detailed quantitative proof.
+
+\input{lower}
+\input{coding}
+\input{star}
+\input{square}
+\input{witness}
+
+\input{quantitative}
+\section{Conclusion and reproducibility}\label{sec:conclusion}
+The construction and the contradiction to asymptotic equality yield
+Theorem~\ref{thm:main}. The construction accounts for both the
+secret content of retained parities and the cost of learning them.
+The converse allows arbitrary interactive discussion. It uses no
+restriction to the construction's choice of parity checks.
+
+The two separations have different meanings. The positive quantity
+in \eqref{eq:wit-state} belongs to an auxiliary comparison after
+resampling. The much smaller $\delta$ in \eqref{eq:bounds} accounts
+for the loss when transferring such a comparison to the source.
+Even the latter leaves the upper and lower bounds numerically far
+apart. In particular, neither certificate establishes optimality of
+the protocol in Section~\ref{sec:lower}.
+
+The \href{https://github.com/LemuSakuya/satellite-secret-key}{accompanying repository}
+contains the finite schedules, the integer and rational checks, and
+the expected outputs. The file \texttt{lower/fourfold.md} specifies
+the protocol decisions and their charges. The directory \texttt{proof/}
+contains the certificate used in Section~\ref{sec:witness}.
+The companion \texttt{paper/supplement.pdf} gives the second
+certificate and the finite error estimates. The source notes and
+programs are in \texttt{alternative/}. Neither
+calculation assumes a discretized set of possible posteriors.
+The programs verify the finite inequalities. The reductions from
+arbitrary discussions and the asymptotic coding arguments require
+the proofs in the text.
+
+\paragraph{Manuscript status.}
+This is a working paper prepared with ChatGPT, an AI system.
+The arguments and computer-assisted bounds have not undergone
+independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{maurer}
+U.~M. Maurer.
+\href{https://doi.org/10.1109/18.256484}{Secret key agreement by public discussion from common information}.
+\emph{IEEE Transactions on Information Theory}, 39(3), 733--742, 1993.
+
+\bibitem{jmr}
+D. Jost, U. Maurer, and J.~L. Ribeiro.
+\href{https://doi.org/10.1007/978-3-030-03807-6_13}{Information-theoretic secret-key agreement:
+The asymptotically tight relation between the secret-key rate and the channel quality ratio}.
+In \emph{Theory of Cryptography}, LNCS 11239, 345--369, 2018.
+\href{https://crypto.ethz.ch/publications/files/JoMaRi18.pdf}{Extended version}.
+
+\bibitem{ltv}
+J. Lietz\'en, O. Tirkkonen, and R. Vehkalahti.
+\href{https://doi.org/10.1109/ISIT50566.2022.9834762}{Secret keys from parity bits in the satellite setting}.
+In \emph{IEEE International Symposium on Information Theory}, 2672--2677, 2022.
+
+\bibitem{diamond}
+S. Saeedi Bidokhti and G. Kramer.
+\href{https://arxiv.org/abs/1510.00994}{Capacity bounds for diamond networks with an orthogonal broadcast channel}.
+arXiv:1510.00994, 2015.
+\end{thebibliography}
+\end{document}

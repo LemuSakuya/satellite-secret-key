@@ -1,0 +1,27 @@
+Absolute bound on every J: 159732363/50000000
+All scalar coefficient bounds, centers and closed domains verified
+Scalar star table agrees with both row conventions
+Perturbation drift = 0, endpoint margin at least 15829813447/500000000000
+Bridge drift = 0, endpoint margin at least 112357/50000000000
+Both two-stage contractions verified
+Exact weighted intercept 174112587/5147500000000
+For each certificate report (leaf count, maximum subdivision depth)
+Aggregate 0 (2, 1)
+Row contraction 0 0 (58, 11)
+Pointwise 0 0 0 (42, 7)
+Pointwise 0 0 1 (46, 8)
+Row contraction 0 1 (1, 0)
+Pointwise 0 1 0 (51, 8)
+Pointwise 0 1 1 (52, 7)
+Aggregate 1 (2, 1)
+Row contraction 1 0 (886, 11)
+Pointwise 1 0 0 (41, 9)
+Pointwise 1 0 1 (45, 8)
+Row contraction 1 1 (613, 10)
+Pointwise 1 1 0 (48, 9)
+Pointwise 1 1 1 (47, 7)
+All four-vertex inequalities verified
+d - g C > 1/1000000 over every row and interval
+Pointwise and aggregated slack each > 4/10000000
+Weighted intercept > 3/100000
+All section 1 scalar hypotheses hold for zeta = 1/10000000000
