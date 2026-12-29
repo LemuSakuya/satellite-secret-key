@@ -1,0 +1,11 @@
+Grid cells checked: 1120
+Time horizon: 4e-05
+First contraction margin throughout horizon > 4.440767306223537e-07
+Second contraction margin > 0.03225649253480142
+Pooled drift: -1.0006935405536669e-07
+Pointwise remainder coefficient <= 0.4969788302412684
+Affine intercepts <= [0.11052659581872865, 0.11805100545908333]
+Moment-weighted coefficient <= 0.11347116517852086
+Bridge contraction margin throughout horizon > 9.441552771927642e-07
+Bridge remainder coefficient <= 0.036312843685273384
+PASS

@@ -1,0 +1,6 @@
+Exact cell checks 1120
+Horizon 1/25000 fixed weight 1/12500
+Minimum ratio of original slack to eta coefficient 8.703698652230269e-05
+Minimum certified transfer slack 3.0351945269557465e-07
+Normalized Hamming distance multiplier < 113
+Fixed-weight transfer checks passed

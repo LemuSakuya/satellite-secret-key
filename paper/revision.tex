@@ -1,0 +1,135 @@
+\section{Revised bounds from reallocation and nested sampling}
+\label{sec:revision}
+
+The following result strengthens both ends of Theorem~\ref{thm:main}.
+The source, admissible discussions and secrecy criterion are unchanged.
+The supplementary calculations for this section are in the
+\href{https://github.com/LemuSakuya/satellite-secret-key/tree/main/revision}{revision directory}.
+
+\begin{theorem}\label{thm:revision}
+For a fair hidden bit with independent crossover probabilities
+$(1/5,1/5,3/20)$, in bits per independent triple,
+\begin{equation}\label{eq:revision}
+  \frac{181117565335083927085}{10^{22}}
+      \le C_{\rm SK}\le C_0-2^{-740\,000\,000}.
+\end{equation}
+\end{theorem}
+
+\subsection{Reallocation of directly revealed parity values}
+
+The first stage retains the extraction argument of the original
+construction. It updates the charges for overlapping comparisons by
+keeping aligned readings of repeated representatives. It also counts
+the openings forced by both joint schedules and explicitly charges for
+selective reporting of the last discrepancy. The resulting six terms
+give $0.0181035432588071273428$ after downward rounding.
+The schedules and the proof of these charges are in
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/lower/fourfold.md}{the first-stage calculation}.
+
+For the second stage let $H,A,B$ denote the parity masks $15,3,5$
+on an open even quartet. When $A$ has zero discrepancy and its value
+is determined by the direct answers, both half parities are public.
+The two half experiments then factor conditional on their fixed
+parities. In each half, the two discrepancies agree and their common
+error has probability
+\[
+ \frac{1024^2}{4624^2+1024^2}=\frac{4096}{87617}.
+\]
+These are precisely two inputs of the class denoted by $C$ in the
+construction. Their discrepancies recover the old $B$ discrepancy by
+addition modulo two. The choice to convert an input is made before
+observing either new discrepancy.
+
+For example, twelve mixed blocks contain 96 eligible $B$ inputs and
+120 inputs of type $C$. Converting 44 of the former yields 52 and 208,
+respectively, enough for thirteen blocks of sizes $(4,16)$. The debit
+for a conversion includes the entire displaced continuation.
+Sections 1--5 of the
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/lower/refinement.md}{refinement proof}
+give the conversion quotas, the updated continuation fees and the
+rule for using a second representative whose XOR with the first is
+public. The supply inequalities are affine in the excess even and
+odd counts and hold at the four corners of their enclosing rectangle.
+The separate queues use disjoint earlier experiments at each new
+address. With fixed tolerances the incomplete groups incur a vanishing
+cost as the tolerances decrease after the block limit. Joint extraction
+uses the same coding argument as before. The six lower contributions
+in the revised calculation are
+\[
+ \begin{array}{lr}
+ \toprule
+ \text{Contribution}&\text{Bits per original triple}\\
+ \midrule
+ \text{Open even}&0.0061404548525187876182\\
+ \text{Open odd}&0.0022303087290816893039\\
+ \text{Mixed}&0.0000521437999314101360\\
+ \text{Matched even}&0.0046203668761126019900\\
+ \text{Matched odd}&0.0012686559446123217293\\
+ \text{Regrouped}&0.0037998263312515819310\\
+ \bottomrule
+ \end{array}
+\]
+The bound in \eqref{eq:revision} rounds the sum once, before the
+individual roundings in this display.
+
+\subsection{A finite count of admissible posterior scales}
+
+We give the reduction to the finite checks, with detailed estimates
+in the linked proof notes. Write $d_*$ for the finite deficit in
+Proposition~\ref{prop:quant}, in nats. Suppose that
+$d_*\le 2^{-740\,000\,000}$. Put $B=365\,000\,000$, $h=60$,
+$\epsilon=10^{-10}$ and $\beta=2^{-(B+2000)}$, so $d_*\le\beta^2$.
+After the first smoothed posterior draw, expose the complement of
+a Bernoulli set of density $2^{-j}$. With nested sets, the conditional
+expectations $m_j$ of the oriented three-word channel mean form a
+martingale. Each conditioning includes the two leaves and the site
+index. Regenerate only the selected restriction. This preserves the
+same underlying martingale across the separately regenerated experiments.
+
+Let $\mathcal J_\ell$ be the weighted penalty in
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/root/sharp.md}{the new scalar certificate},
+and set $P_j=\mathbb E\mathcal J_\ell(m_j)$, $R_j=P_B-P_j$ and
+$L_j=P_{j+h}-P_j$ for $0\le j\le B-h$. The expectation is a site
+average normalized by the expected number of retained sites.
+Convexity and the three-word estimate give
+\[
+   0\le R_j\le K=.00151433,\qquad
+   P_j\le \epsilon+10^{-37}-R_j .
+\]
+Erase a further fraction between $2^{-h}$ and $1.1\,2^{-h}$ before
+the second posterior draw. The
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/entropy/delayed-regeneration.md}{conditional information estimate}
+bounds the increase of the expected penalty by $L_j+10^{-57}$.
+The two perturbations now act on the actual signs. The
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/mixture/physical-projection.md}{projection calculation}
+bounds the change of divergence at a single leaf through the triple
+and the edge. It first applies conditional Jensen to a convex function
+of the full conditional residual. Only afterwards does it select a
+coefficient using the two original posterior means. The coefficient
+calculation covers $64^2$ rectangles for each leaf class and four
+ordered center pairs per rectangle.
+
+The scalar intercept is $259031892391/5147500000000000$.
+Combining it with the weighted residual bounds and the finite errors
+as in the
+\href{https://github.com/LemuSakuya/satellite-secret-key/blob/main/revision/entropy/capped-bound.md}{final scale estimate}
+gives, at every starting scale,
+\[
+  a+R_j\le u\sqrt{L_j}+c_*L_j,\qquad
+  (a,u,c_*)=(.00005029,1.671,1\,601\,334).
+\]
+For $t\ge0$ let $s(t)>0$ solve $u s+c_*s^2=a+t$. Then
+$L_j\ge s(R_j)^2$. Since $s$ increases,
+$\int_{R_{j+h}}^{R_j}s(t)^{-2}\,dt\ge1$.
+The intervals have disjoint interiors within each residue class
+modulo $h$. Summing and changing variables gives
+\[
+ B-h+1\le h\left[
+  u\left(\frac1{s(0)}-\frac1{s(K)}\right)
+      +2c_*\ln\frac{s(K)}{s(0)}\right]<361\,313\,931 .
+\]
+But $B-h+1=364\,999\,941$. This excludes the assumed finite deficit.
+The truncation and secrecy limit of Section~\ref{sec:quantitative}
+and $\ln 2<1$ give the upper bound in \eqref{eq:revision}.
+The improved separation still leaves every displayed digit of $C_0$
+unchanged.

@@ -1,0 +1,16 @@
+Exact physical star rows {(1, 1): Fraction(37863, 49862), (1, -1): Fraction(21, 50), (-1, 1): Fraction(336, 1259), (-1, -1): Fraction(-336, 1259)}
+Maximum absolute v 106476148527/116698444598
+upper zero drift, endpoint gain less than -31457023909 times 10^-12
+bridge zero drift, endpoint gain less than -1000001 times 10^-12
+Bridge curvature exceeds 9/4. Exact weighted intercept 259031892391/5147500000000000
+Row contraction 1 1 subintervals 14
+Row contraction 1 -1 subintervals 7
+Row contraction -1 1 subintervals 25
+Row contraction -1 -1 subintervals 22
+Continuous scalar tests pass 1 0 1/2
+Continuous scalar tests pass 1 1/2 3/4
+Continuous scalar tests pass 1 3/4 1
+Continuous scalar tests pass -1 0 1/2
+Continuous scalar tests pass -1 1/2 1
+Pointwise leaves 1269 maximum depth 12 aggregate leaves 12
+PASS. Both positive-scaled inequalities retain a margin of 10^-7 before logarithm rounding.

@@ -1,0 +1,5 @@
+Weighted class 0 ratio below 1810000 at 32 boxes, depth 1
+Weighted class 1 ratio below 1810000 at 20 boxes, depth 4
+Available scalar margin exceeds 5.029e-05 with overhead 2.8158471384918563e-08
+Threshold for starting scales strictly below 792728073
+Physical weighted certificate passed at exponent 2400000000

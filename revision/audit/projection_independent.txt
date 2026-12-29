@@ -1,0 +1,12 @@
+Nested constants 1 KL 2635069599719041/1126671052578241 TV 1458730557475/44737326144
+Nested constants -1 KL 1 TV 1923769/112896
+Bridge cost, recovery transfer and logarithm rounding pass.
+Motion, clipping, oscillation, Taylor and sample budget constants pass.
+Uniform projection class 1 1 coefficient below 5266968
+Uniform projection class 1 -1 coefficient below 2515960
+Uniform projection class -1 1 coefficient below 5203558
+Uniform projection class -1 -1 coefficient below 757937
+Projection table 1 independent coefficient bounds 64
+Projection table 2 independent coefficient bounds 64
+Projection table 3 independent coefficient bounds 32768
+PASS. All tested scalar and projection constants hold.

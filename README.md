@@ -1,6 +1,6 @@
 # Secret-Key Generation in a Binary Satellite Model
 
-**ChatGPT and LemuSakuya** · Research manuscript · 28 December 2026
+**ChatGPT and LemuSakuya** · Research manuscript · Revised 30 December 2026
 
 [Main paper (PDF)](paper/main.pdf) · [Supplementary proofs (PDF)](paper/supplement.pdf) · [LaTeX sources](paper/) · [Reproduction script](verify.py)
 
@@ -8,39 +8,39 @@ A fair bit passes through three independent binary symmetric channels with cross
 
 ## Result and scope
 
-The manuscript gives the following bounds for this source. Write $C_0=I(X;Y\mid Z)$ in bits and set
+Theorem 8.1 gives the following bounds in bits per source triple, with $C_0=I(X;Y\mid Z)$.
 
 $$
- B_2=2^{8200},\qquad B_1=2^{40B_2},\qquad \delta=2^{-100B_1}.
+\frac{181117565335083927085}{10^{22}}\ \le C_{\rm SK}\ \le C_0-2^{-740\,000\,000}.
 $$
 
-Then
+**The exact capacity remains unresolved.** The construction achieves a lower endpoint of $0.0181117565335083927085$. The upper endpoint still agrees with $C_0=0.0343913087009891016155\ldots$ to every displayed digit. This working paper has not undergone independent peer review.
 
-$$
- \frac{180724134664912857974}{10^{22}}\ \le C_{\rm SK}\ \le C_0-\delta<C_0.
-$$
-
-**The exact capacity remains unresolved.** The positive gap is far too small to affect the displayed digits of $C_0=0.0343913087009891016155\ldots$. The construction gives $0.0180724134664912857974$. This is a working paper prepared with ChatGPT. It has not undergone independent peer review.
+The [30 December checkpoint](revision/README.md) lists the changes, proof dependencies and verification scope. Sections 1–7 retain the initial bounds and Section 8 establishes the revised interval.
 
 | Question | Where to look |
 |---|---|
 | What is the baseline? | Section 1 evaluates the conditional mutual information and a two-round public parity scheme giving $0.00839617095719\ldots$. |
-| How is the lower bound achieved? | Sections 2–3 and the [construction](lower/fourfold.md) specify the parity comparisons, their disclosure costs and one joint extraction. |
+| How is the initial lower bound achieved? | Sections 2–3 and the [construction](lower/fourfold.md) specify the parity comparisons, their disclosure costs and one joint extraction. |
 | How is equality excluded? | Sections 4–6 develop the posterior draws and a continuous [four-vertex certificate](proof/field_square.py). |
-| How is the explicit rate gap obtained? | Section 7 and [Part II of the supplement](alternative/modulus.md) propagate finite errors using a [second certificate](alternative/score-quad.md) with [exactly zero drift](alternative/margins.md). |
+| How is the initial gap obtained? | Section 7 and [Part II of the supplement](alternative/modulus.md) propagate finite errors using a [second certificate](alternative/score-quad.md) with [exactly zero drift](alternative/margins.md). |
 
-The first and second certificates use different coefficients. In particular, the positive intercepts of the scalar inequalities are auxiliary quantities. Neither intercept can be subtracted from the key rate. The finite error estimates are essential for the explicit bound.
+Section 8 uses a [revised construction](revision/lower/refinement.md) and a [new scale estimate](revision/entropy/capped-bound.md). The certificates use different coefficients. In particular, the positive intercepts of the scalar inequalities are auxiliary quantities. Neither intercept can be subtracted from the key rate. The finite error estimates are essential for the explicit bound.
 
 ## Reproduction
 
 Use Python 3.10 or later with assertions enabled. All computations use the standard library and files in this repository. From the repository root, run
 
 ~~~sh
+python3 -B revision/replay.py --audit
+python3 -B revision/replay.py --full
 python3 -B verify.py
 python3 -B verify.py --full
 ~~~
 
-The quick command enumerates the source, encloses the two reference rates, checks both mixed schedules and their supply margins, checks the rounding of the recorded contributions, and replays all four converse programs. The full command additionally recomputes the lower bound from the source law and [two finite schedules](lower/rules.json). An isolated lower-bound run took about 26 minutes using up to three workers. The [construction guide](lower/README.md) lists the individual computations and their proofs. The [recorded output](lower/fourfold.txt) contains intermediate enclosures.
+The first command checks the revised construction structure, the new converse and two independent arithmetic checks. The second recomputes both stages of the revised lower bound. See [the revision notes](revision/README.md) for the distinction between the staged calculation and a fresh replay.
+
+For the original certificates, the third command enumerates the source, encloses the two reference rates, checks both mixed schedules and their supply margins, checks the rounding of the recorded contributions, and replays all four converse programs. The fourth command additionally recomputes the lower bound from the source law and [two finite schedules](lower/rules.json). An isolated lower-bound run took about 26 minutes using up to three workers. The [construction guide](lower/README.md) lists the individual computations and their proofs. The [recorded output](lower/fourfold.txt) contains intermediate enclosures.
 
 The checks use rational arithmetic and directed integer bounds. They verify the finite calculations underlying the arguments. The information-theoretic reductions and coding theorems are mathematical proofs in the paper. This repository contains no machine formalization of those proofs.
 

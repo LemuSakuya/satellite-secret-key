@@ -1,0 +1,5 @@
+Capped class 0 bound 800000 boxes 4096 depth 0
+Capped class 1 bound 800000 boxes 4099 depth 1
+Available scalar margin exceeds 5.029e-05 with overhead 2.9964318523410416e-08
+Threshold for starting scales strictly below 361313931
+Capped certificate passed at exponent 740000000

@@ -1,0 +1,20 @@
+Uniform row slack above 0.00595 and bridge curvature above 2.25
+Bridge cost below 0.001514324 and sign divergence below 0.000673034
+Both two-stage contractions verified
+Exact weighted intercept 259031892391/5147500000000000
+For each certificate report (leaf count, maximum subdivision depth)
+Aggregate 0 (5, 3)
+Row contraction 0 0 (54, 10)
+Pointwise 0 0 0 (133, 13)
+Pointwise 0 0 1 (102, 13)
+Row contraction 0 1 (1, 0)
+Pointwise 0 1 0 (132, 13)
+Pointwise 0 1 1 (104, 13)
+Aggregate 1 (4, 2)
+Row contraction 1 0 (705, 11)
+Pointwise 1 0 0 (80, 13)
+Pointwise 1 0 1 (116, 13)
+Row contraction 1 1 (523, 10)
+Pointwise 1 1 0 (122, 13)
+Pointwise 1 1 1 (128, 12)
+All four-vertex inequalities verified

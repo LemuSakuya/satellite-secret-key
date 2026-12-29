@@ -1,0 +1,5 @@
+Number of starting scales 299999999999999999964
+Uniform bound on the selected derivative difference 4.559483148363025e-21
+Fraction of the available scale-dependent margin used 0.92485032
+Scale-independent cost plus reserved margin 3.7490713593841e-05
+All rational checks passed for the 2^(-10^21) separation

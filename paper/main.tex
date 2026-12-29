@@ -39,14 +39,14 @@
  \vspace{1.05em}
  {\large ChatGPT \quad and \quad LemuSakuya\par}
  \vspace{0.35em}
- {\small 28 December 2026\par}
+ {\small Revised 30 December 2026\par}
 \end{center}
 \begin{abstract}
 Two terminals and a passive observer receive independent noisy copies
 of a common fair bit, with crossover probabilities $1/5,1/5,3/20$.
 We study secret-key generation with unrestricted authenticated public
 discussion. We give a construction achieving at least
-$0.01807241346649$ bits per sample by retaining correlated parity
+$0.01811175653350$ bits per sample by retaining correlated parity
 answers for joint privacy amplification. For the converse we show
 that approaching the conditional mutual information would force two
 distinct product approximations of the observer's word together with
@@ -54,7 +54,8 @@ near recovery of both terminal words. Two rounds of posterior
 resampling convert these conditions into incompatible inequalities
 for binary channels. We give a finite, computer-assisted certificate
 of this incompatibility on the full range of the conditional means.
-A second certificate gives an explicit, very small rate separation.
+The revised finite comparison excludes rates within $2^{-740\,000\,000}$
+bits per triple of conditional mutual information.
 The exact capacity remains undetermined.
 \end{abstract}
 
@@ -90,7 +91,15 @@ $C_{\rm SK}$ is the supremum of $\liminf R_n$ over sequences
 for which $e_n,t_n\to0$. We measure rates in bits per original
 triple and write $h_2$ for binary entropy in bits.
 
-\begin{theorem}\label{thm:main}
+Our strongest bounds are proved in Section~\ref{sec:revision}:
+\[
+ 0.0181117565335083927085 \le C_{\rm SK}
+           \le C_0-2^{-740\,000\,000}.
+\]
+The argument builds on the following initial bounds. We retain their
+proof and the corresponding certificates to make the changes explicit.
+
+\begin{theorem}[Initial bounds]\label{thm:main}
 Let $C_0=I(X;Y\mid Z)$ in bits, $B_2=2^{8200}$,
 $B_1=2^{40 B_2}$ and $\delta=2^{-100 B_1}$. For the source and
 discussion model above,
@@ -192,7 +201,8 @@ comparisons have to hold at the same conditional means.
 Section~\ref{sec:witness} separates those conditions on their
 continuous domains. Section~\ref{sec:quantitative} gives the finite
 error bounds with a second certificate. The supplement contains
-the detailed quantitative proof.
+the detailed quantitative proof for the initial bounds.
+Section~\ref{sec:revision} refines the construction and the finite converse.
 
 \input{lower}
 \input{coding}
@@ -201,13 +211,15 @@ the detailed quantitative proof.
 \input{witness}
 
 \input{quantitative}
+\input{revision}
 \section{Conclusion and reproducibility}\label{sec:conclusion}
 The construction recovers secret bits from retained parity values
 and pays for learning them. The converse covers arbitrary interactive
 discussion. Its scalar separation in \eqref{eq:wit-state} concerns
 a resampled law. The much smaller $\delta$ in \eqref{eq:bounds}
 accounts for transferring the comparison to the original source.
-The two rate bounds remain far apart.
+Section~\ref{sec:revision} strengthens both bounds. Their difference
+still exceeds $0.0162$ bits per original triple. The exact value remains open.
 
 The \href{https://github.com/LemuSakuya/satellite-secret-key}{accompanying repository}
 contains the finite schedules, the integer and rational checks, and

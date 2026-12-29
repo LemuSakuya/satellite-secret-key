@@ -1,0 +1,2 @@
+Available scalar margin exceeds 5.029e-05 with overhead 2.9964318523410416e-08
+Delayed regeneration and the enlarged erasure interval passed
